@@ -8,7 +8,7 @@
 
 // ⚠️ Change ce numéro à chaque fois que tu republies index.html
 // pour forcer les appareils à récupérer la nouvelle version.
-const CACHE_NAME = 'homebase-abiome-v1';
+const CACHE_NAME = 'homebase-abiome-v2';
 const APP_SHELL = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {

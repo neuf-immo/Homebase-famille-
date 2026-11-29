@@ -1182,33 +1182,35 @@ tr:hover td { background:var(--bg); }
       <div id="dash-tresor-soldes" style="font-size:.82rem"></div>
     </div>
   </div>
-</div>
 
-<!-- ═══════════════════ STOCKS ═══════════════════ -->
-<div id="page-stocks" class="page">
-  <div class="page-header-row">
-    <div class="page-header">
-      <div class="page-title" data-fr="Stocks & Courses" data-en="Stock & Shopping">Stocks & Courses</div>
-      <div class="page-sub" data-fr="Gérez vos stocks alimentaires, hygiène et santé" data-en="Manage food, hygiene and health stocks">Gérez vos stocks alimentaires, hygiène et santé</div>
+  <!-- ── NOUVEAUX GRAPHIQUES : budget / tâches / chantiers / locataires ── -->
+  <div class="grid2" style="margin-top:16px">
+    <div class="chart-card">
+      <div class="card-title">💰 Budget : prévu vs réel par catégorie</div>
+      <canvas id="chart-budget-reel"></canvas>
+      <div id="dash-budget-reel-empty" style="display:none;color:var(--text3);text-align:center;padding:24px;font-size:.8rem">Aucune ligne de budget — ajoutez des dépenses pour voir le graphique.</div>
     </div>
-    <button class="btn btn-primary" onclick="openModal('modal-stock')">+ <span data-fr="Ajouter article" data-en="Add item">Ajouter article</span></button>
+    <div class="chart-card">
+      <div class="card-title">📈 Progression des tâches</div>
+      <div id="dash-taches-resume" style="font-size:.78rem;color:var(--text2);margin-bottom:8px"></div>
+      <canvas id="chart-taches-prog"></canvas>
+    </div>
   </div>
-
-  <div class="grid3" style="margin-bottom:20px" id="stock-kpis"></div>
-
-  <!-- Filters -->
-  <div class="filter-row" id="stock-filters">
-    <input class="filter-search" id="stock-search" type="text" placeholder="🔍 Rechercher un article…" oninput="filterStocks()">
-    <button class="filter-chip active" data-alerte="all" onclick="setStockFilter(this)">Tous</button>
-    <button class="filter-chip" data-alerte="ok" onclick="setStockFilter(this)">✅ OK</button>
-    <button class="filter-chip" data-alerte="faible" onclick="setStockFilter(this)">⚠️ Faible</button>
-    <button class="filter-chip" data-alerte="critique" onclick="setStockFilter(this)">🔴 Critique</button>
+  <div class="grid2" style="margin-top:16px">
+    <div class="chart-card">
+      <div class="card-title">🔨 Chantiers : budget consommé</div>
+      <canvas id="chart-chantiers"></canvas>
+      <div id="dash-chantiers-resume" style="font-size:.76rem;color:var(--text2);margin-top:8px;text-align:center"></div>
+    </div>
+    <div class="chart-card">
+      <div class="card-title">🏆 Performance des locataires</div>
+      <canvas id="chart-loc-perf"></canvas>
+      <div id="dash-loc-perf-empty" style="display:none;color:var(--text3);text-align:center;padding:24px;font-size:.8rem">Les scores apparaissent dès qu'un premier loyer est encaissé (bouton 💰 Encaisser dans Biens Locatifs).</div>
+    </div>
   </div>
-
-  <div class="grid3" id="stock-sections"></div>
 
   <!-- ═══ PERFORMANCE HISTORIQUE ═══ -->
-  <div class="card" style="margin-top:20px" id="dash-historique-card">
+  <div class="card" style="margin-top:16px" id="dash-historique-card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
       <div class="card-title" style="margin:0">📈 Performance historique</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -1239,6 +1241,31 @@ tr:hover td { background:var(--bg); }
       Aucune donnée historique — la première clôture de cycle créera les données.
     </div>
   </div>
+</div>
+
+<!-- ═══════════════════ STOCKS ═══════════════════ -->
+<div id="page-stocks" class="page">
+  <div class="page-header-row">
+    <div class="page-header">
+      <div class="page-title" data-fr="Stocks & Courses" data-en="Stock & Shopping">Stocks & Courses</div>
+      <div class="page-sub" data-fr="Gérez vos stocks alimentaires, hygiène et santé" data-en="Manage food, hygiene and health stocks">Gérez vos stocks alimentaires, hygiène et santé</div>
+    </div>
+    <button class="btn btn-primary" onclick="openModal('modal-stock')">+ <span data-fr="Ajouter article" data-en="Add item">Ajouter article</span></button>
+  </div>
+
+  <div class="grid3" style="margin-bottom:20px" id="stock-kpis"></div>
+
+  <!-- Filters -->
+  <div class="filter-row" id="stock-filters">
+    <input class="filter-search" id="stock-search" type="text" placeholder="🔍 Rechercher un article…" oninput="filterStocks()">
+    <button class="filter-chip active" data-alerte="all" onclick="setStockFilter(this)">Tous</button>
+    <button class="filter-chip" data-alerte="ok" onclick="setStockFilter(this)">✅ OK</button>
+    <button class="filter-chip" data-alerte="faible" onclick="setStockFilter(this)">⚠️ Faible</button>
+    <button class="filter-chip" data-alerte="critique" onclick="setStockFilter(this)">🔴 Critique</button>
+  </div>
+
+  <div class="grid3" id="stock-sections"></div>
+
 
 </div>
 
@@ -1324,10 +1351,18 @@ tr:hover td { background:var(--bg); }
     <div>
       <div style="font-weight:700;margin-bottom:12px;font-size:0.9rem" data-fr="🟢 Basse priorité" data-en="🟢 Low priority">🟢 Basse priorité</div>
       <div id="tasks-low"></div>
-      <div style="font-weight:700;margin:16px 0 12px;font-size:0.9rem" data-fr="✅ Terminées" data-en="✅ Completed">✅ Terminées</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 12px;gap:8px;flex-wrap:wrap">
+        <div style="font-weight:700;font-size:0.9rem" data-fr="✅ Terminées" data-en="✅ Completed">✅ Terminées</div>
+        <button class="btn btn-outline btn-sm" style="font-size:.7rem" onclick="archiverTachesTerminees()">📦 Archiver les terminées</button>
+      </div>
       <div id="tasks-done"></div>
     </div>
   </div>
+  <details id="tasks-archive-details" style="margin-top:22px">
+    <summary style="cursor:pointer;font-weight:700;font-size:.9rem;padding:8px 0">📦 Archives (<span id="t-arch-nb">0</span>) <span style="font-weight:400;font-size:.72rem;color:var(--text3)">— tâches terminées depuis plus de 3 jours, rangées automatiquement</span></summary>
+    <div style="display:flex;justify-content:flex-end;margin:6px 0"><button class="btn btn-outline btn-sm" style="font-size:.7rem;color:var(--red)" onclick="viderArchivesTaches()">🗑️ Vider les archives</button></div>
+    <div id="tasks-archive"></div>
+  </details>
 </div>
 
 <!-- ═══════════════════ LOCATIFS ═══════════════════ -->
@@ -1346,6 +1381,9 @@ tr:hover td { background:var(--bg); }
     <div class="kpi red"><div class="kpi-icon">⏳</div><div class="kpi-val" id="loc-impaye">0</div><div class="kpi-label" data-fr="Loyers impayés" data-en="Unpaid rents">Loyers impayés</div></div>
     <div class="kpi blue"><div class="kpi-icon">💰</div><div class="kpi-val" id="loc-total">0</div><div class="kpi-label" data-fr="CA mensuel (XAF)" data-en="Monthly rev. (XAF)">CA mensuel (XAF)</div></div>
   </div>
+
+  <div id="loc-relances"></div>
+  <div id="loc-perf-panel"></div>
 
   <!-- Filters -->
   <div class="filter-row">
@@ -1368,7 +1406,14 @@ tr:hover td { background:var(--bg); }
     </div>
     <button class="btn btn-primary" onclick="openModal('modal-chantier')">+ <span data-fr="Nouveau chantier" data-en="New project">Nouveau chantier</span></button>
   </div>
+  <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
+    <button class="btn btn-outline btn-sm" style="font-size:.72rem" onclick="archiverChantiersTermines()">📦 Archiver les chantiers terminés</button>
+  </div>
   <div class="grid-auto" id="chantiers-grid"></div>
+  <details id="chantiers-archive-details" style="margin-top:26px">
+    <summary style="cursor:pointer;font-weight:700;font-size:.92rem;padding:8px 0">📦 Archives des chantiers (<span id="ch-arch-nb">0</span>) <span style="font-weight:400;font-size:.72rem;color:var(--text3)">— conservés avec toutes leurs dépenses, rangés automatiquement 30 jours après la fin</span></summary>
+    <div id="chantiers-archive" style="margin-top:8px"></div>
+  </details>
 </div>
 
 <!-- ═══════════════════ ENFANT ═══════════════════ -->
@@ -2576,6 +2621,18 @@ tr:hover td { background:var(--bg); }
         <option value="partiel">⚠️ Partiel</option>
       </select></div>
   </div>
+  <div class="form-row">
+    <div class="form-group"><label class="form-label">Prochaine échéance du loyer</label><input class="form-input" type="date" id="l-datebutoir"></div>
+    <div class="form-group"><label class="form-label">Reconduction de l'échéance</label>
+      <select class="form-select" id="l-auto">
+        <option value="1">🔄 Automatique (+1 mois à chaque paiement)</option>
+        <option value="0">✋ Manuelle</option>
+      </select></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label class="form-label">Caution versée (XAF)</label><input class="form-input" type="number" id="l-caution" placeholder="0"></div>
+    <div class="form-group"><label class="form-label">Caution valable jusqu'au (optionnel)</label><input class="form-input" type="date" id="l-caution-fin"></div>
+  </div>
   <div class="form-group"><label class="form-label" data-fr="Notes" data-en="Notes">Notes</label><textarea class="form-textarea" id="l-notes" placeholder="Observations..."></textarea></div>
   <button class="btn btn-primary" style="width:100%" onclick="addLocatif()">✅ <span data-fr="Enregistrer" data-en="Save">Enregistrer</span></button>
 </div></div>
@@ -2916,7 +2973,7 @@ tr:hover td { background:var(--bg); }
       </select></div>
   </div>
   <div class="form-row">
-    <div class="form-group"><label class="form-label">Date butoir paiement</label><input class="form-input" type="date" id="el-datebutoir"></div>
+    <div class="form-group"><label class="form-label">Prochaine échéance (date butoir)</label><input class="form-input" type="date" id="el-datebutoir"></div>
     <div class="form-group"><label class="form-label">Rappel loyer impayé</label>
       <select class="form-select" id="el-rappel">
         <option value="0">Aucun</option>
@@ -2925,6 +2982,23 @@ tr:hover td { background:var(--bg); }
         <option value="7">1 semaine après butoir</option>
       </select>
     </div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label class="form-label">Reconduction de l'échéance</label>
+      <select class="form-select" id="el-auto">
+        <option value="1">🔄 Automatique (+1 mois à chaque paiement)</option>
+        <option value="0">✋ Manuelle</option>
+      </select></div>
+    <div class="form-group"><label class="form-label">Caution (XAF)</label><input class="form-input" type="number" id="el-caution" placeholder="0"></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label class="form-label">Statut de la caution</label>
+      <select class="form-select" id="el-caution-statut">
+        <option value="versée">🛡️ Versée (valable)</option>
+        <option value="restituée">↩️ Restituée</option>
+        <option value="retenue">⚠️ Retenue (dégâts / impayés)</option>
+      </select></div>
+    <div class="form-group"><label class="form-label">Caution valable jusqu'au</label><input class="form-input" type="date" id="el-caution-fin"></div>
   </div>
   <div class="form-group"><label class="form-label">Notes</label><textarea class="form-textarea" id="el-notes"></textarea></div>
   <button class="btn btn-primary" style="width:100%;margin-bottom:8px" onclick="saveEditLocatif()">✅ Enregistrer modifications</button>
@@ -23666,6 +23740,7 @@ function renderAll() {
 
 // ══ DASHBOARD ══
 function renderDashboard() {
+  rolloverLoyers();
   const now = new Date();
   document.getElementById('dashDate').textContent = now.toLocaleDateString(lang==='fr'?'fr-FR':'en-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 
@@ -23888,54 +23963,124 @@ function addBudget() {
 function deleteBudget(i) { if(!confirm('Supprimer cette ligne de budget ?')) return; state.budget.splice(i,1); save('budget'); renderBudget(); showToast('Dépense supprimée'); }
 
 // ══ TACHES ══
+// ── Helpers dates (communs tâches / chantiers / locatifs) ──
+function _pad2(n){ return String(n).padStart(2,'0'); }
+function isoLocal(d){ return d.getFullYear()+'-'+_pad2(d.getMonth()+1)+'-'+_pad2(d.getDate()); }
+function todayISO(){ return isoLocal(new Date()); }
+function parseISO(s){ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||''); return m?new Date(+m[1],+m[2]-1,+m[3]):null; }
+function daysBetween(a,b){ return Math.round((a-b)/86400000); }
+function fmtDateFR(d){ return _pad2(d.getDate())+'/'+_pad2(d.getMonth()+1)+'/'+d.getFullYear(); }
+function isoToFR(s){ const d=parseISO(s); return d?fmtDateFR(d):''; }
+// Ajoute n mois à une date ISO en gardant le même jour du mois (ex: 31 janv → 28 févr → 31 mars)
+function addMonthsISO(s,n,jour){
+  const d=parseISO(s); if(!d) return '';
+  const j=jour||d.getDate();
+  const t=new Date(d.getFullYear(), d.getMonth()+n, 1);
+  const last=new Date(t.getFullYear(), t.getMonth()+1, 0).getDate();
+  t.setDate(Math.min(j,last));
+  return isoLocal(t);
+}
+
+// Range automatiquement les tâches terminées depuis 3 jours (ou sans date, donc anciennes)
+function autoArchiverTaches() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  let changed = false;
+  (state.taches||[]).forEach(t => {
+    if (!t.done || t.archivee) return;
+    const d = parseISO(t.doneDate);
+    if (!d || daysBetween(today, d) >= 3) { t.archivee = true; t.archiveeLe = todayISO(); changed = true; }
+  });
+  if (changed) save('taches');
+  return changed;
+}
+
 function renderTaches() {
-  const total = state.taches.length;
-  const done = state.taches.filter(t=>t.done).length;
+  autoArchiverTaches();
+  const actives  = state.taches.filter(t=>!t.archivee);
+  const archives = state.taches.filter(t=>t.archivee);
+  const total = actives.length;
+  const done = actives.filter(t=>t.done).length;
   document.getElementById('t-total').textContent = total;
   document.getElementById('t-todo').textContent = total - done;
   document.getElementById('t-done').textContent = done;
 
   const pColors = {haute:'var(--red)',moyenne:'var(--gold)',basse:'var(--accent2)'};
-  const renderList = (items) => items.map((t,i)=>`
+  const renderList = (items, mode) => items.map(t=>`
     <div class="task-item ${t.done?'done':''}">
       <div class="task-priority" style="background:${pColors[t.priorite]||'var(--text3)'}"></div>
-      <div class="task-check ${t.done?'checked':''}" onclick="toggleTache(${t.id})">${t.done?'✓':''}</div>
-      <div>
+      ${mode==='archive'
+        ? `<div class="task-check checked" style="opacity:.6;cursor:default">✓</div>`
+        : `<div class="task-check ${t.done?'checked':''}" onclick="toggleTache(${t.id})">${t.done?'✓':''}</div>`}
+      <div style="flex:1">
         <div class="task-text">${t.nom}</div>
-        <div class="task-meta">${t.qui||''} ${t.date?'· '+t.date:''}</div>
+        <div class="task-meta">${t.qui||''} ${t.date?'· '+t.date:''}${t.doneDate?' · terminée le '+isoToFR(t.doneDate):''}</div>
       </div>
-      <button class="btn btn-outline btn-icon btn-sm" onclick="deleteTache(${t.id})">🗑️</button>
+      <div style="display:flex;gap:4px;flex-shrink:0">
+        ${mode==='archive'
+          ? `<button class="btn btn-outline btn-icon btn-sm" onclick="restaurerTache(${t.id})" title="Restaurer">↩️</button>`
+          : (t.done ? `<button class="btn btn-outline btn-icon btn-sm" onclick="archiverTache(${t.id})" title="Archiver">📦</button>` : '')}
+        <button class="btn btn-outline btn-icon btn-sm" onclick="deleteTache(${t.id})">🗑️</button>
+      </div>
     </div>`).join('') || `<div style="color:var(--text3);font-size:0.8rem;padding:8px">Aucune tâche</div>`;
 
-  document.getElementById('tasks-high').innerHTML = renderList(state.taches.filter(t=>!t.done&&t.priorite==='haute'));
-  document.getElementById('tasks-med').innerHTML = renderList(state.taches.filter(t=>!t.done&&t.priorite==='moyenne'));
-  document.getElementById('tasks-low').innerHTML = renderList(state.taches.filter(t=>!t.done&&t.priorite==='basse'));
-  document.getElementById('tasks-done').innerHTML = renderList(state.taches.filter(t=>t.done));
-
-  // Apply search + priority filter
+  // Filtre recherche + priorité
   const q = (document.getElementById('tache-search')?.value || '').toLowerCase();
   const tf = tacheFilter || 'all';
-  function applyTacheFilter(items) {
-    return items.filter(t => {
-      const matchSearch = !q || t.nom.toLowerCase().includes(q) || (t.qui||'').toLowerCase().includes(q);
-      const matchFilter = tf === 'all'
-        || (tf === 'haute' && !t.done && t.priorite === 'haute')
-        || (tf === 'moyenne' && !t.done && t.priorite === 'moyenne')
-        || (tf === 'basse' && !t.done && t.priorite === 'basse')
-        || (tf === 'done' && t.done);
-      return matchSearch && matchFilter;
-    });
-  }
-  if (q || tf !== 'all') {
-    document.getElementById('tasks-high').innerHTML = renderList(applyTacheFilter(state.taches.filter(t=>!t.done&&t.priorite==='haute')));
-    document.getElementById('tasks-med').innerHTML = renderList(applyTacheFilter(state.taches.filter(t=>!t.done&&t.priorite==='moyenne')));
-    document.getElementById('tasks-low').innerHTML = renderList(applyTacheFilter(state.taches.filter(t=>!t.done&&t.priorite==='basse')));
-    document.getElementById('tasks-done').innerHTML = renderList(applyTacheFilter(state.taches.filter(t=>t.done)));
+  const applyTacheFilter = items => items.filter(t => {
+    const matchSearch = !q || t.nom.toLowerCase().includes(q) || (t.qui||'').toLowerCase().includes(q);
+    const matchFilter = tf === 'all'
+      || (tf === 'haute' && !t.done && t.priorite === 'haute')
+      || (tf === 'moyenne' && !t.done && t.priorite === 'moyenne')
+      || (tf === 'basse' && !t.done && t.priorite === 'basse')
+      || (tf === 'done' && t.done);
+    return matchSearch && matchFilter;
+  });
+
+  document.getElementById('tasks-high').innerHTML = renderList(applyTacheFilter(actives.filter(t=>!t.done&&t.priorite==='haute')));
+  document.getElementById('tasks-med').innerHTML  = renderList(applyTacheFilter(actives.filter(t=>!t.done&&t.priorite==='moyenne')));
+  document.getElementById('tasks-low').innerHTML  = renderList(applyTacheFilter(actives.filter(t=>!t.done&&t.priorite==='basse')));
+  document.getElementById('tasks-done').innerHTML = renderList(applyTacheFilter(actives.filter(t=>t.done)));
+
+  // Archives
+  const nbEl = document.getElementById('t-arch-nb'); if (nbEl) nbEl.textContent = archives.length;
+  const arEl = document.getElementById('tasks-archive');
+  if (arEl) {
+    archives.sort((a,b)=>(b.archiveeLe||b.doneDate||'').localeCompare(a.archiveeLe||a.doneDate||''));
+    arEl.innerHTML = archives.length
+      ? renderList(archives.slice(0,80),'archive') + (archives.length>80?`<div style="font-size:.72rem;color:var(--text3);text-align:center">… et ${archives.length-80} plus anciennes</div>`:'')
+      : `<div style="color:var(--text3);font-size:.8rem;padding:8px">Aucune tâche archivée</div>`;
   }
 }
 function toggleTache(id) {
   const t = state.taches.find(x=>x.id===id); if (!t) return;
-  t.done = !t.done; save('taches'); renderTaches(); updateBadges(); showToast(t.done?'✅ Tâche terminée!':'↩️ Tâche rouverte');
+  t.done = !t.done;
+  if (t.done) { t.doneDate = todayISO(); }
+  else { delete t.doneDate; t.archivee = false; delete t.archiveeLe; }
+  save('taches'); renderTaches(); updateBadges(); showToast(t.done?'✅ Tâche terminée!':'↩️ Tâche rouverte');
+}
+function archiverTache(id) {
+  const t = state.taches.find(x=>x.id===id); if (!t) return;
+  t.archivee = true; t.archiveeLe = todayISO();
+  save('taches'); renderTaches(); showToast('📦 Tâche archivée');
+}
+function restaurerTache(id) {
+  const t = state.taches.find(x=>x.id===id); if (!t) return;
+  t.archivee = false; delete t.archiveeLe;
+  t.doneDate = todayISO(); // repart pour 3 jours dans la liste des terminées
+  save('taches'); renderTaches(); showToast('↩️ Tâche restaurée');
+}
+function archiverTachesTerminees() {
+  let n = 0;
+  state.taches.forEach(t => { if (t.done && !t.archivee) { t.archivee = true; t.archiveeLe = todayISO(); n++; } });
+  if (!n) return showToast('ℹ️ Aucune tâche terminée à archiver');
+  save('taches'); renderTaches(); showToast(`📦 ${n} tâche(s) archivée(s)`);
+}
+function viderArchivesTaches() {
+  const n = state.taches.filter(t=>t.archivee).length;
+  if (!n) return showToast('ℹ️ Aucune archive à vider');
+  if (!confirm(`Supprimer définitivement les ${n} tâche(s) archivée(s) ? Cette action est irréversible.`)) return;
+  state.taches = state.taches.filter(t=>!t.archivee);
+  save('taches'); renderTaches(); updateBadges(); showToast('🗑️ Archives vidées');
 }
 function deleteTache(id) { if(!confirm('Supprimer cette tâche ?')) return; state.taches = state.taches.filter(t=>t.id!==id); save('taches'); renderTaches(); updateBadges(); }
 function addTache() {
@@ -23946,7 +24091,176 @@ function addTache() {
 }
 
 // ══ LOCATIFS ══
+// ── Retard (en jours) d'un loyer non réglé ──
+function retardLoyerJours(l){
+  if(!l.datebutoir) return 0;
+  const t=new Date(); t.setHours(0,0,0,0);
+  const d=parseISO(l.datebutoir); if(!d) return 0;
+  return Math.max(0, daysBetween(t,d));
+}
+// Bascule automatiquement « payé » → « impayé » quand l'échéance reconduite est dépassée.
+// Uniquement pour les biens suivis par l'app (suiviAuto) afin de ne pas toucher aux anciennes données.
+function rolloverLoyers(){
+  let ch=false; const t=new Date(); t.setHours(0,0,0,0);
+  (state.locatifs||[]).forEach(l=>{
+    if(l.suiviAuto===true && l.autoEcheance!==false && l.statut==='occupé' && l.paiement==='payé' && l.datebutoir){
+      const d=parseISO(l.datebutoir);
+      if(d && t>d){ l.paiement='impayé'; ch=true; }
+    }
+  });
+  if(ch) save('locatifs');
+  return ch;
+}
+
+// ── Caution : badge de validité ──
+function cautionBadge(l){
+  const m=+l.caution||0;
+  if(!m) return `<span class="badge badge-gray" title="Aucune caution enregistrée">🛡️ Sans caution</span>`;
+  const st=l.cautionStatut||'versée';
+  if(st==='restituée') return `<span class="badge badge-gray" title="Caution restituée au locataire">🛡️ Restituée · ${fmtXAF(m)}</span>`;
+  if(st==='retenue')   return `<span class="badge badge-orange" title="Caution retenue (dégâts / impayés)">🛡️ Retenue · ${fmtXAF(m)}</span>`;
+  if(l.cautionFin){
+    const t=new Date(); t.setHours(0,0,0,0);
+    const d=parseISO(l.cautionFin);
+    if(d){
+      const j=daysBetween(d,t);
+      if(j<0)   return `<span class="badge badge-red" title="Validité dépassée le ${isoToFR(l.cautionFin)}">🛡️ Caution expirée</span>`;
+      if(j<=30) return `<span class="badge badge-gold" title="Expire le ${isoToFR(l.cautionFin)}">🛡️ Expire dans ${j}j · ${fmtXAF(m)}</span>`;
+      return `<span class="badge badge-green" title="Valable jusqu'au ${isoToFR(l.cautionFin)}">🛡️ Caution valide · ${fmtXAF(m)}</span>`;
+    }
+  }
+  return `<span class="badge badge-green" title="Caution versée">🛡️ Caution valide · ${fmtXAF(m)}</span>`;
+}
+
+// ── Score de sérieux d'un locataire (0-100) ──
+function scoreLocataire(l){
+  const h=l.historiquePaiements||[];
+  const retardActuel = (l.paiement!=='payé') ? retardLoyerJours(l) : 0;
+  if(!h.length && !retardActuel) return null;
+  const tol=2;
+  const nb=h.length;
+  const aTemps=h.filter(x=>(x.retardJours||0)<=tol).length;
+  const taux = nb ? aTemps/nb : 1;
+  const retardMoy = nb ? h.reduce((a,x)=>a+(x.retardJours||0),0)/nb : 0;
+  let sc = taux*55 + Math.max(0,100-retardMoy*4)*0.2 + (Math.min(nb,12)/12)*25;
+  if(retardActuel>tol) sc -= Math.min(30, 10+2*retardActuel);
+  sc = Math.max(0, Math.min(100, Math.round(sc)));
+  let lbl,col;
+  if(sc>=85){lbl='⭐ Exemplaire';col='#2D6A4F';}
+  else if(sc>=70){lbl='👍 Fiable';col='#3B82F6';}
+  else if(sc>=50){lbl='⚠️ À surveiller';col='#CA6702';}
+  else {lbl='🔴 À risque';col='#C0392B';}
+  return {score:sc,lbl,col,nb,taux:Math.round(taux*100),retardMoy:Math.round(retardMoy*10)/10};
+}
+function scoreBadge(l){
+  const s=scoreLocataire(l); if(!s) return '';
+  return `<span class="badge" style="background:${s.col}22;color:${s.col}" title="Ponctualité ${s.taux}% · retard moyen ${s.retardMoy}j · ${s.nb} paiement(s)">${s.lbl} · ${s.score}/100</span>`;
+}
+
+// ── Messages WhatsApp ──
+function messageRelance(l){
+  const r=retardLoyerJours(l);
+  return `Bonjour ${l.locataire||''},\n\nRAPPEL DE LOYER\nBien : ${l.nom}\nMontant dû : ${fmtXAF(l.loyer)}\nÉchéance : ${isoToFR(l.datebutoir)}${r>0?` (retard de ${r} jour${r>1?'s':''})`:''}\n\nMerci de régulariser dès que possible. Si le paiement est déjà effectué, ignorez ce message.\n\nCordialement, le propriétaire.`;
+}
+function messageQuittance(l,e){
+  return `QUITTANCE DE LOYER N° ${e.numero}\n\nBien : ${l.nom}\nLocataire : ${l.locataire||'—'}\nPériode réglée : échéance du ${isoToFR(e.butoir)}\nMontant reçu : ${fmtXAF(e.montant)}\nDate de paiement : ${isoToFR(e.datePaiement)}${e.retardJours>0?` (avec ${e.retardJours}j de retard)`:''}\n\n✅ Loyer reconduit.\nProchaine échéance : ${isoToFR(l.datebutoir)} — ${fmtXAF(l.loyer)}\n\nMerci, le propriétaire.`;
+}
+// Locataires à relancer : occupé, contact, impayé/partiel, retard ≥ délai de rappel, pas relancé depuis 3 jours
+function locatairesARelancer(){
+  const out=[]; const t=todayISO();
+  (state.locatifs||[]).forEach((l,i)=>{
+    if(l.statut!=='occupé'||!l.contact||l.paiement==='payé'||!l.datebutoir) return;
+    if(l.rappel==='0') return;
+    const delai = (l.rappel===undefined||l.rappel==='') ? 1 : (+l.rappel||1);
+    const r=retardLoyerJours(l);
+    if(r<delai) return;
+    if(l.derniereRelance && daysBetween(parseISO(t),parseISO(l.derniereRelance))<3) return;
+    out.push({i,l,r});
+  });
+  return out;
+}
+function renderLocRelances(){
+  const el=document.getElementById('loc-relances'); if(!el) return;
+  const list=locatairesARelancer();
+  if(!list.length){ el.innerHTML=''; return; }
+  el.innerHTML=`<div class="card" style="border-left:4px solid var(--red);margin-bottom:14px">
+    <div style="font-weight:700;margin-bottom:8px">📨 ${list.length} relance${list.length>1?'s':''} de loyer prête${list.length>1?'s':''}</div>
+    ${list.map(x=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--border);flex-wrap:wrap">
+      <span style="font-size:.82rem">${x.l.locataire||'Locataire'} — ${x.l.nom} <span class="badge badge-red">${x.r}j de retard</span></span>
+      <button class="btn btn-gold btn-sm" onclick="relanceLocataire(${x.i})">💬 Envoyer sur WhatsApp</button></div>`).join('')}
+    <div style="font-size:.7rem;color:var(--text3);margin-top:8px">WhatsApp ouvre le message déjà rédigé : il reste à appuyer sur « Envoyer » (une application web ne peut pas envoyer seule, sans API payante).</div>
+  </div>`;
+}
+function relanceLocataire(i) {
+  const l = state.locatifs[i]; if(!l) return;
+  if(!l.contact) return showToast('❌ Aucun contact pour ce locataire');
+  l.derniereRelance = todayISO();
+  save('locatifs');
+  rappelWA(l.contact, messageRelance(l));
+  renderLocatifs(); updateBadges();
+}
+
+// ── Encaissement : reconduit automatiquement l'échéance ──
+function encaisserLoyer(i){
+  const l=state.locatifs[i]; if(!l) return;
+  if(!l.datebutoir){ return showToast('ℹ️ Renseignez d\'abord la prochaine échéance (✏️ Modifier)'); }
+  if(!confirm(`Confirmer l'encaissement du loyer de ${fmtXAF(l.loyer)} (${l.locataire||l.nom}) ?\nL'échéance sera reconduite d'1 mois.`)) return;
+  const today=todayISO();
+  const butoir=l.datebutoir;
+  const retard=Math.max(0,daysBetween(parseISO(today),parseISO(butoir)));
+  const jour=l.jourEcheance||parseISO(butoir).getDate();
+  l.historiquePaiements=l.historiquePaiements||[];
+  const per=butoir.slice(0,7).replace('-','');
+  const n=l.historiquePaiements.filter(x=>(x.numero||'').includes(per)).length+1;
+  const entry={periode:butoir.slice(0,7),butoir,datePaiement:today,retardJours:retard,montant:+l.loyer||0,numero:`QL-${per}-${_pad2(n)}`};
+  l.historiquePaiements.push(entry);
+  l.jourEcheance=jour;
+  l._avant={datebutoir:butoir,paiement:l.paiement};
+  if(l.autoEcheance!==false) l.datebutoir=addMonthsISO(butoir,1,jour);
+  l.paiement='payé'; l.suiviAuto=true; delete l.derniereRelance;
+  save('locatifs'); renderLocatifs(); renderDashboard();
+  showToast('✅ Loyer encaissé — échéance reconduite');
+  if(l.contact && confirm('Envoyer la quittance au locataire par WhatsApp ?')) rappelWA(l.contact, messageQuittance(l,entry));
+}
+function annulerPaiement(i){
+  const l=state.locatifs[i]; if(!l||!(l.historiquePaiements||[]).length) return;
+  if(!confirm('Annuler le dernier encaissement enregistré ?')) return;
+  const last=l.historiquePaiements.pop();
+  l.datebutoir=last.butoir; l.paiement='impayé';
+  save('locatifs'); renderLocatifs(); renderDashboard(); showToast('↩️ Encaissement annulé');
+}
+function paiementPartiel(i){
+  const l=state.locatifs[i]; if(!l) return;
+  l.paiement = l.paiement==='partiel' ? 'impayé' : 'partiel';
+  save('locatifs'); renderLocatifs(); renderDashboard(); showToast(`Paiement → ${l.paiement}`);
+}
+
+// ── Panneau performance globale ──
+function renderLocPerfPanel(){
+  const el=document.getElementById('loc-perf-panel'); if(!el) return;
+  const occ=(state.locatifs||[]).filter(l=>l.statut==='occupé');
+  const scored=occ.map(l=>({l,s:scoreLocataire(l)})).filter(x=>x.s);
+  const encaisses=occ.filter(l=>l.paiement==='payé').length;
+  const taux=occ.length?Math.round(encaisses/occ.length*100):0;
+  if(!occ.length){ el.innerHTML=''; return; }
+  const moy=scored.length?Math.round(scored.reduce((a,x)=>a+x.s.score,0)/scored.length):null;
+  scored.sort((a,b)=>b.s.score-a.s.score);
+  const best=scored[0], worst=scored.length>1?scored[scored.length-1]:null;
+  el.innerHTML=`<div class="card" style="margin-bottom:14px">
+    <div style="font-weight:700;margin-bottom:10px">🏆 Performance locative globale</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:${scored.length?10:0}px">
+      <div class="badge badge-blue">Taux d'encaissement : ${taux}%</div>
+      ${moy!==null?`<div class="badge badge-purple">Score moyen : ${moy}/100</div>`:''}
+      ${best?`<div class="badge badge-green">🥇 Plus sérieux : ${best.l.locataire||best.l.nom} (${best.s.score})</div>`:''}
+      ${worst&&worst.s.score<70?`<div class="badge badge-orange">À surveiller : ${worst.l.locataire||worst.l.nom} (${worst.s.score})</div>`:''}
+    </div>
+    ${scored.map(x=>`<div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:.75rem"><span style="width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${x.l.locataire||x.l.nom}</span><div style="flex:1;height:8px;background:var(--bg2);border-radius:4px;overflow:hidden"><div style="width:${x.s.score}%;height:100%;background:${x.s.col}"></div></div><span style="width:34px;text-align:right;font-family:var(--mono)">${x.s.score}</span></div>`).join('')
+      || `<div style="font-size:.76rem;color:var(--text3)">Le classement apparaît dès le premier loyer encaissé (bouton 💰 Encaisser).</div>`}
+  </div>`;
+}
+
 function renderLocatifs() {
+  rolloverLoyers();
   const nb = state.locatifs.length;
   const occ = state.locatifs.filter(l=>l.statut==='occupé').length;
   const impaye = state.locatifs.filter(l=>l.paiement==='impayé').length;
@@ -23958,9 +24272,7 @@ function renderLocatifs() {
 
   const statColors = {occupé:'badge-green',libre:'badge-gray',travaux:'badge-orange'};
   const payColors = {payé:'badge-green',impayé:'badge-red',partiel:'badge-gold'};
-  const today = new Date(); today.setHours(0,0,0,0);
 
-  // Apply filters
   const locQ = (document.getElementById('loc-search')?.value || '').toLowerCase();
   const lf = locFilter || 'all';
   const filteredLocs = state.locatifs.filter((l,i) => {
@@ -23975,10 +24287,13 @@ function renderLocatifs() {
   document.getElementById('locatifs-grid').innerHTML = filteredLocs.map((l)=>{
     const i = state.locatifs.indexOf(l);
     let retardTag = '';
-    if(l.paiement==='impayé' && l.datebutoir){
-      const diff = (new Date(l.datebutoir)-today)/(1000*60*60*24);
-      if(diff<0) retardTag = `<span class="badge badge-red" style="margin-left:6px">⚠️ Retard ${Math.abs(Math.round(diff))}j</span>`;
+    if(l.paiement!=='payé'){
+      const r=retardLoyerJours(l);
+      if(r>0) retardTag = `<span class="badge badge-red" style="margin-left:6px">⚠️ Retard ${r}j</span>`;
     }
+    const hist=l.historiquePaiements||[];
+    const last=hist[hist.length-1];
+    const occupe=l.statut==='occupé';
     return `<div class="card" style="border-top:3px solid ${l.statut==='occupé'?'var(--accent)':l.statut==='libre'?'var(--text3)':'var(--orange)'}">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
         <div>
@@ -23993,19 +24308,23 @@ function renderLocatifs() {
       <div style="font-family:var(--mono);font-size:1.3rem;font-weight:800;color:var(--gold);margin-bottom:8px">${fmtXAF(l.loyer)}<span style="font-size:0.7rem;font-weight:400;color:var(--text3)">/mois</span></div>
       ${l.locataire?`<div style="font-size:0.82rem;margin-bottom:4px">👤 ${l.locataire}</div>`:''}
       ${l.contact?`<div style="font-size:0.8rem;color:var(--text2)">📞 ${l.contact}</div>`:''}
-      ${l.datebutoir?`<div style="font-size:0.76rem;color:var(--text3)">📅 Butoir : ${l.datebutoir}</div>`:''}
+      ${l.datebutoir?`<div style="font-size:0.76rem;color:var(--text3)">📅 Prochaine échéance : ${isoToFR(l.datebutoir)||l.datebutoir}${l.autoEcheance!==false?' · 🔄 auto':''}</div>`:''}
+      ${last?`<div style="font-size:0.72rem;color:var(--text3)">🧾 Dernier paiement : ${isoToFR(last.datePaiement)} (${last.numero})</div>`:''}
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${cautionBadge(l)}${occupe?scoreBadge(l):''}</div>
       <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
         <span class="badge ${payColors[l.paiement]||'badge-gray'}">${l.paiement||'?'}</span>
         <div style="display:flex;gap:5px;flex-wrap:wrap">
-          <button class="btn btn-outline btn-icon btn-sm" onclick="togglePaiement(${i})" title="Changer paiement">💰</button>
+          ${occupe&&l.paiement!=='payé'?`<button class="btn btn-primary btn-sm" onclick="encaisserLoyer(${i})" title="Enregistrer le paiement et reconduire l'échéance">💰 Encaisser</button><button class="btn btn-outline btn-icon btn-sm" onclick="paiementPartiel(${i})" title="Marquer partiel / impayé">½</button>`:''}
+          ${hist.length&&l.paiement==='payé'?`<button class="btn btn-outline btn-icon btn-sm" onclick="annulerPaiement(${i})" title="Annuler le dernier encaissement">↩️</button>`:''}
           <button class="btn btn-outline btn-sm" onclick="editLocatif(${i})" title="Modifier">✏️</button>
-          ${l.paiement==='impayé'&&l.contact?`<button class="btn btn-gold btn-sm" onclick="relanceLocataire(${i})" title="Relancer via WhatsApp">💬 Relancer</button>`:''}
+          ${l.paiement!=='payé'&&l.contact?`<button class="btn btn-gold btn-sm" onclick="relanceLocataire(${i})" title="Relancer via WhatsApp">💬 Relancer</button>`:''}
           <button class="btn btn-outline btn-icon btn-sm" onclick="deleteLocatif(${i})">🗑️</button>
         </div>
       </div>
       ${l.notes?`<div style="margin-top:8px;font-size:0.75rem;color:var(--text3);border-top:1px solid var(--border);padding-top:8px">${l.notes}</div>`:''}
     </div>`;
   }).join('') || `<div style="color:var(--text3);text-align:center;padding:40px">Aucun bien locatif enregistré</div>`;
+  renderLocRelances(); renderLocPerfPanel();
 }
 function togglePaiement(i) {
   const cycle = ['payé','impayé','partiel'];
@@ -24016,9 +24335,13 @@ function togglePaiement(i) {
 function deleteLocatif(i) { if(!confirm('Supprimer ce bien immobilier ?')) return; state.locatifs.splice(i,1); save('locatifs'); renderLocatifs(); renderDashboard(); }
 function addLocatif() {
   const nom = v('l-nom'); if (!nom) return showToast('❌ Nom requis');
-  state.locatifs.push({nom,type:v('l-type'),loyer:+v('l-loyer')||0,locataire:v('l-locataire'),statut:v('l-statut'),contact:v('l-contact'),paiement:v('l-paiement'),notes:v('l-notes')});
+  const butoir=v('l-datebutoir'); const auto=v('l-auto')!=='0';
+  const o={nom,type:v('l-type'),loyer:+v('l-loyer')||0,locataire:v('l-locataire'),statut:v('l-statut'),contact:v('l-contact'),paiement:v('l-paiement'),notes:v('l-notes'),
+    datebutoir:butoir, autoEcheance:auto, rappel:'1', caution:+v('l-caution')||0, cautionStatut:'versée', cautionFin:v('l-caution-fin'), historiquePaiements:[]};
+  if(butoir){ o.jourEcheance=parseISO(butoir)?parseISO(butoir).getDate():undefined; if(auto) o.suiviAuto=true; }
+  state.locatifs.push(o);
   save('locatifs'); closeModal('modal-locatif'); renderLocatifs(); renderDashboard(); showToast('✅ Bien ajouté');
-  clearForm(['l-nom','l-loyer','l-locataire','l-contact','l-notes']);
+  clearForm(['l-nom','l-loyer','l-locataire','l-contact','l-notes','l-datebutoir','l-caution','l-caution-fin']);
 }
 
 // ══ CHANTIERS ══
@@ -24055,10 +24378,12 @@ function renderChantiers() {
   let needsSave = false;
   state.chantiers.forEach(ch => { if (!ch.id) { ch.id = Date.now() + Math.floor(Math.random()*9999); needsSave = true; } });
   if (needsSave) save('chantiers');
+  autoArchiverChantiers();
 
   const statColors = {'en cours':'badge-blue', pause:'badge-gold', terminé:'badge-green', planifié:'badge-purple'};
 
   document.getElementById('chantiers-grid').innerHTML = state.chantiers.map((ch, i) => {
+    if (ch.archive) return '';
     const deps = (state.depensesChantier || []).filter(d => d.chantierId == ch.id);
     const totalDep = deps.reduce((s,d) => s+(+d.montant||0), 0);
     ch.depense = totalDep;
@@ -24126,11 +24451,80 @@ function renderChantiers() {
       ${ch.desc?`<div style="font-size:0.78rem;color:var(--text2);margin-bottom:6px">${ch.desc}</div>`:''}
       ${depsHtml}
       <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:10px">
+        ${ch.statut==='terminé'?`<button class="btn btn-gold btn-sm" onclick="archiverChantier(${ch.id})" title="Ranger dans les archives (toutes les données sont conservées)">📦 Archiver</button>`:''}
         <button class="btn btn-outline btn-sm" onclick="editChantier(${i})">✏️ Modifier</button>
         <button class="btn btn-outline btn-icon btn-sm" onclick="deleteChantier(${i})">🗑️</button>
       </div>
     </div>`;
-  }).join('') || `<div style="color:var(--text3);text-align:center;padding:40px">Aucun chantier enregistré</div>`;
+  }).join('') || `<div style="color:var(--text3);text-align:center;padding:40px">${(state.chantiers||[]).some(c=>c.archive)?'Aucun chantier actif — consultez les archives ci-dessous':'Aucun chantier enregistré'}</div>`;
+  renderChantiersArchive();
+}
+
+// Un chantier « terminé » est rangé automatiquement 30 jours après sa fin.
+// Rien n'est supprimé : budget, dépenses et historique restent consultables dans les archives.
+function autoArchiverChantiers() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  let changed = false;
+  (state.chantiers||[]).forEach(ch => {
+    if (ch.statut === 'terminé') {
+      if (!ch.termineDate) { ch.termineDate = todayISO(); changed = true; }
+      if (!ch.archive) {
+        const d = parseISO(ch.termineDate);
+        if (d && daysBetween(today, d) >= 30) { ch.archive = true; ch.archiveDate = todayISO(); changed = true; }
+      }
+    } else if (ch.termineDate) { delete ch.termineDate; changed = true; }
+  });
+  if (changed) save('chantiers');
+}
+function archiverChantier(id) {
+  const ch = state.chantiers.find(x=>x.id==id); if (!ch) return;
+  ch.archive = true; ch.archiveDate = todayISO();
+  if (!ch.termineDate) ch.termineDate = todayISO();
+  save('chantiers'); renderChantiers(); showToast('📦 Chantier archivé — données conservées');
+}
+function restaurerChantier(id) {
+  const ch = state.chantiers.find(x=>x.id==id); if (!ch) return;
+  ch.archive = false; delete ch.archiveDate;
+  if (ch.statut === 'terminé') ch.termineDate = todayISO(); // évite un ré-archivage immédiat
+  save('chantiers'); renderChantiers(); showToast('↩️ Chantier restauré');
+}
+function archiverChantiersTermines() {
+  let n = 0;
+  state.chantiers.forEach(ch => { if (ch.statut==='terminé' && !ch.archive) { ch.archive = true; ch.archiveDate = todayISO(); if(!ch.termineDate) ch.termineDate = todayISO(); n++; } });
+  if (!n) return showToast('ℹ️ Aucun chantier terminé à archiver');
+  save('chantiers'); renderChantiers(); showToast(`📦 ${n} chantier(s) archivé(s)`);
+}
+function supprimerChantierArchive(id) {
+  const i = state.chantiers.findIndex(x=>x.id==id); if (i<0) return;
+  deleteChantier(i);
+}
+function renderChantiersArchive() {
+  const el = document.getElementById('chantiers-archive'); if (!el) return;
+  const arch = (state.chantiers||[]).filter(c=>c.archive);
+  const nb = document.getElementById('ch-arch-nb'); if (nb) nb.textContent = arch.length;
+  if (!arch.length) { el.innerHTML = `<div style="color:var(--text3);font-size:.8rem;padding:10px">Aucun chantier archivé</div>`; return; }
+  arch.sort((a,b)=>(b.archiveDate||'').localeCompare(a.archiveDate||''));
+  el.innerHTML = arch.map(ch => {
+    const deps = (state.depensesChantier||[]).filter(d=>d.chantierId==ch.id);
+    const tot = deps.reduce((s,d)=>s+(+d.montant||0),0);
+    return `<details class="card" style="margin-bottom:8px;padding:12px 16px">
+      <summary style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <span style="font-weight:700">${ch.nom}</span>
+        <span style="font-size:.74rem;color:var(--text3)">Budget ${fmtXAF(ch.budget)} · Dépensé ${fmtXAF(tot)} · terminé le ${isoToFR(ch.termineDate)||'—'} · archivé le ${isoToFR(ch.archiveDate)||'—'}</span>
+      </summary>
+      <div style="margin-top:10px">
+        ${ch.desc?`<div style="font-size:.78rem;color:var(--text2);margin-bottom:8px">${ch.desc}</div>`:''}
+        ${deps.length ? deps.map(d=>{
+          const ci = DEP_CATS[d.cat]||DEP_CATS.autre;
+          return `<div class="dep-item"><div class="dep-cat-dot" style="background:${ci.col}"></div><div class="dep-name">${d.nom}</div><div class="dep-montant">${fmtXAF(d.montant)}</div><span class="dep-statut-badge badge ${d.statut==='payé'?'badge-green':d.statut==='en attente'?'badge-gold':'badge-red'}">${d.statut}</span></div>`;
+        }).join('') : `<div style="font-size:.78rem;color:var(--text3)">Aucune dépense enregistrée</div>`}
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap">
+          <button class="btn btn-outline btn-sm" onclick="restaurerChantier(${ch.id})">↩️ Restaurer</button>
+          <button class="btn btn-outline btn-sm" style="color:var(--red)" onclick="supprimerChantierArchive(${ch.id})">🗑️ Supprimer définitivement</button>
+        </div>
+      </div>
+    </details>`;
+  }).join('');
 }
 
 function editChantier(i) {
@@ -24144,7 +24538,7 @@ function editChantier(i) {
 
 function deleteChantier(i) {
   const ch = state.chantiers[i];
-  if (!confirm('Supprimer ce chantier et toutes ses dépenses ?')) return;
+  if (!confirm('Supprimer DÉFINITIVEMENT ce chantier et toutes ses dépenses ?\n\nAstuce : « 📦 Archiver » le range sans rien perdre.')) return;
   state.depensesChantier = (state.depensesChantier||[]).filter(d => d.chantierId != ch.id);
   state.chantiers.splice(i, 1);
   save('chantiers'); save('depensesChantier'); renderChantiers();
@@ -24158,9 +24552,11 @@ function addChantier() {
     // Mode édition
     const ch = state.chantiers[editIdx];
     ch.nom = nom; ch.budget = +v('c-budget')||0; ch.statut = v('c-statut'); ch.desc = v('c-desc')||'';
+    if (ch.statut === 'terminé') { if (!ch.termineDate) ch.termineDate = todayISO(); }
+    else { delete ch.termineDate; ch.archive = false; delete ch.archiveDate; }
     recalcChantier(ch.id);
   } else {
-    state.chantiers.push({id: Date.now(), nom, budget:+v('c-budget')||0, depense:0, pct:0, statut:v('c-statut'), desc:v('c-desc')||''});
+    state.chantiers.push({id: Date.now(), nom, budget:+v('c-budget')||0, depense:0, pct:0, statut:v('c-statut'), desc:v('c-desc')||'', termineDate: v('c-statut')==='terminé'?todayISO():''});
     save('chantiers');
   }
   document.getElementById('c-edit-idx').value = -1;
@@ -24999,29 +25395,33 @@ function editLocatif(i) {
   sv('el-statut',l.statut||'occupé'); sv('el-contact',l.contact||'');
   sv('el-paiement',l.paiement||'payé'); sv('el-datebutoir',l.datebutoir||'');
   sv('el-rappel',l.rappel||'0'); sv('el-notes',l.notes||'');
+  sv('el-auto', l.autoEcheance===false?'0':'1');
+  sv('el-caution', l.caution||''); sv('el-caution-statut', l.cautionStatut||'versée'); sv('el-caution-fin', l.cautionFin||'');
   openModal('modal-edit-locatif');
 }
 
 function saveEditLocatif() {
   const i = parseInt(document.getElementById('el-idx').value);
   if(isNaN(i)||!state.locatifs[i]) return showToast('❌ Erreur index');
-  state.locatifs[i] = {
-    ...state.locatifs[i],
+  const old=state.locatifs[i];
+  const butoir=v('el-datebutoir'); const auto=v('el-auto')!=='0';
+  const o = {
+    ...old,
     nom:v('el-nom'), type:v('el-type'), loyer:+v('el-loyer')||0,
     locataire:v('el-locataire'), statut:v('el-statut'),
     contact:v('el-contact'), paiement:v('el-paiement'),
-    datebutoir:v('el-datebutoir'), rappel:v('el-rappel'), notes:v('el-notes')
+    datebutoir:butoir, rappel:v('el-rappel'), notes:v('el-notes'),
+    autoEcheance:auto, caution:+v('el-caution')||0, cautionStatut:v('el-caution-statut')||'versée', cautionFin:v('el-caution-fin')
   };
+  if(butoir){
+    const d=parseISO(butoir);
+    if(d) o.jourEcheance=d.getDate();
+    // suivi auto seulement si l'échéance est à venir (évite de basculer d'anciennes données)
+    if(auto && d && d>=new Date(new Date().setHours(0,0,0,0))) o.suiviAuto=true;
+  }
+  state.locatifs[i]=o;
   save('locatifs'); closeModal('modal-edit-locatif'); renderLocatifs(); renderDashboard();
   showToast('✅ Bien mis à jour !');
-}
-
-// Relance locataire impayé via WhatsApp
-function relanceLocataire(i) {
-  const l = state.locatifs[i]; if(!l) return;
-  if(!l.contact) return showToast('❌ Aucun contact pour ce locataire');
-  const msg = `Bonjour ${l.locataire||''}, je vous contacte concernant le règlement de votre loyer de ${fmtXAF(l.loyer)} pour ${l.nom}. Votre loyer est actuellement marqué comme "${l.paiement}". Merci de régulariser rapidement. — NEUF IMMO / Propriétaire`;
-  rappelWA(l.contact, msg);
 }
 
 function rappelWA(contact, msg) {
@@ -25050,6 +25450,9 @@ function checkRappels() {
     const diff=(new Date(l.datebutoir)-today)/(1000*60*60*24);
     if(diff<0) alerts.push({type:'danger',msg:`🏢 Loyer impayé en retard : ${l.nom} — ${l.locataire||''}`});
   });
+
+  // Relances de loyer WhatsApp prêtes
+  try { const nr=locatairesARelancer().length; if(nr) alerts.push({type:'danger',msg:`📨 ${nr} relance(s) WhatsApp de loyer prête(s) — voir Biens Locatifs`}); } catch(e){}
 
   // Engagements urgents
   (state.engagements||[]).filter(e=>!e.done&&e.date).forEach(e=>{
@@ -25506,8 +25909,69 @@ function getChartColors() {
   };
 }
 
+function renderDashExtras(c) {
+  const mk=(id,cfg)=>{ destroyChart(id); const el=document.getElementById('chart-'+id); if(el&&window.Chart){ try{ _charts[id]=new Chart(el,cfg);}catch(e){} } };
+  const baseScales=(horiz)=>({x:{ticks:{color:c.text},grid:{color:c.grid}},y:{ticks:{color:c.text},grid:{color:c.grid},beginAtZero:true}});
+  const show=(id,on)=>{const e=document.getElementById(id); if(e) e.style.display=on?'block':'none';};
+
+  // 1. Budget prévu vs réel par catégorie
+  const cats={};
+  (state.budget||[]).forEach(b=>{ const k=b.cat||'Autre'; cats[k]=cats[k]||{p:0,r:0}; cats[k].p+=+b.prev||0; cats[k].r+=+b.reel||0; });
+  const ck=Object.keys(cats);
+  show('dash-budget-reel-empty',!ck.length);
+  const bc=document.getElementById('chart-budget-reel'); if(bc) bc.style.display=ck.length?'block':'none';
+  if(ck.length) mk('budget-reel',{type:'bar',data:{labels:ck,datasets:[
+    {label:'Prévu',data:ck.map(k=>cats[k].p),backgroundColor:'#3B82F6aa',borderRadius:4},
+    {label:'Réel',data:ck.map(k=>cats[k].r),backgroundColor:ck.map(k=>cats[k].r>cats[k].p?'#C0392B':'#2D6A4F'),borderRadius:4}]},
+    options:{responsive:true,plugins:{legend:{labels:{color:c.text}}},scales:baseScales()}});
+  else destroyChart('budget-reel');
+
+  // 2. Progression des tâches (6 dernières semaines)
+  const tk=state.taches||[];
+  const now=new Date(); now.setHours(0,0,0,0);
+  const weeks=[],creees=[],faites=[];
+  for(let w=5;w>=0;w--){
+    const fin=new Date(now); fin.setDate(fin.getDate()-w*7);
+    const deb=new Date(fin); deb.setDate(deb.getDate()-6);
+    weeks.push(_pad2(deb.getDate())+'/'+_pad2(deb.getMonth()+1));
+    creees.push(tk.filter(t=>{const d=new Date(+t.id); return !isNaN(d)&&d>=deb&&d<=new Date(fin.getTime()+86399999);}).length);
+    faites.push(tk.filter(t=>{const d=parseISO(t.doneDate); return d&&d>=deb&&d<=fin;}).length);
+  }
+  const nbDone=tk.filter(t=>t.done).length;
+  const rs=document.getElementById('dash-taches-resume');
+  if(rs) rs.textContent=tk.length?`Taux de réalisation : ${Math.round(nbDone/tk.length*100)}% (${nbDone}/${tk.length}, archives incluses)`:'Aucune tâche';
+  mk('taches-prog',{type:'bar',data:{labels:weeks,datasets:[
+    {label:'Créées',data:creees,backgroundColor:'#CA6702aa',borderRadius:4},
+    {label:'Terminées',data:faites,backgroundColor:'#2D6A4F',borderRadius:4}]},
+    options:{responsive:true,plugins:{legend:{labels:{color:c.text}}},scales:{x:{ticks:{color:c.text},grid:{color:c.grid}},y:{ticks:{color:c.text,precision:0},grid:{color:c.grid},beginAtZero:true}}}});
+
+  // 3. Chantiers : % du budget consommé
+  const chs=(state.chantiers||[]).filter(x=>!x.archive);
+  const all=state.chantiers||[];
+  const cr=document.getElementById('dash-chantiers-resume');
+  if(cr) cr.textContent=all.length?`${chs.filter(x=>x.statut==='en cours').length} en cours · ${all.filter(x=>x.statut==='terminé'&&!x.archive).length} terminé(s) · ${all.filter(x=>x.archive).length} archivé(s)`:'Aucun chantier';
+  const cc=document.getElementById('chart-chantiers'); if(cc) cc.style.display=chs.length?'block':'none';
+  if(chs.length){
+    if(cc) cc.parentElement && (cc.style.height=Math.max(120,chs.length*38+50)+'px');
+    mk('chantiers',{type:'bar',data:{labels:chs.map(x=>x.nom),datasets:[{label:'% du budget consommé',data:chs.map(x=>x.budget?Math.round((+x.depense||0)/x.budget*100):0),
+      backgroundColor:chs.map(x=>{const p=x.budget?(+x.depense||0)/x.budget:0; return p>1?'#C0392B':p>.8?'#CA6702':'#2D6A4F';}),borderRadius:4}]},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:c.text,callback:v=>v+'%'},grid:{color:c.grid},beginAtZero:true},y:{ticks:{color:c.text},grid:{color:c.grid}}}}});
+  } else destroyChart('chantiers');
+
+  // 4. Performance locataires
+  const sc=(state.locatifs||[]).filter(l=>l.statut==='occupé').map(l=>({l,s:scoreLocataire(l)})).filter(x=>x.s).sort((a,b)=>b.s.score-a.s.score);
+  show('dash-loc-perf-empty',!sc.length);
+  const lc=document.getElementById('chart-loc-perf'); if(lc) lc.style.display=sc.length?'block':'none';
+  if(sc.length){
+    if(lc) lc.style.height=Math.max(120,sc.length*38+50)+'px';
+    mk('loc-perf',{type:'bar',data:{labels:sc.map(x=>x.l.locataire||x.l.nom),datasets:[{label:'Score',data:sc.map(x=>x.s.score),backgroundColor:sc.map(x=>x.s.col),borderRadius:4}]},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{max:100,ticks:{color:c.text},grid:{color:c.grid},beginAtZero:true},y:{ticks:{color:c.text},grid:{color:c.grid}}}}});
+  } else destroyChart('loc-perf');
+}
+
 function renderCharts() {
   const c = getChartColors();
+  try { renderDashExtras(c); } catch(e) { console.warn('renderDashExtras', e); }
 
   // ── Chart 1 : Répartition budget (Doughnut) ──
   destroyChart('budget');
@@ -28170,7 +28634,7 @@ function renderHygiene() {
             <div style="width:10px;height:10px;border-radius:50%;background:${alerteCol};flex-shrink:0" title="${ALERTE_LBL[prod.alerte]}"></div>
             <!-- Nom + note -->
             <div style="flex:1;min-width:0">
-              <div style="font-size:.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${prod.nom}</div>
+              <div style="font-size:.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${prod.nom}${(prod.alerte==='faible'||prod.alerte==='critique')?` <span class="badge badge-red" style="cursor:pointer;font-size:.62rem" onclick="showPage('urgences')" title="Voir dans les achats urgents">⚡ Achat urgent</span>`:''}</div>
               ${prod.note?`<div style="font-size:.68rem;color:var(--text3);font-style:italic;margin-top:1px">${prod.note}</div>`:''}
             </div>
             <!-- Qty + unite -->
@@ -28256,6 +28720,8 @@ function saveHygieneProduct() {
   if(obj.alerte==='faible'||obj.alerte==='critique') syncHygieneToCourses(panel, obj);
 
   closeModal('modal-hygiene');
+  if(document.getElementById('page-urgences')?.classList.contains('active')) renderUrgences();
+  updateBadges();
   renderHygiene();
   if(document.getElementById('page-stocks')?.classList.contains('active')) renderStocks();
   if(document.getElementById('page-courses')?.classList.contains('active')) renderCourses();
@@ -28268,9 +28734,11 @@ function deleteHygiene(panel, id) {
   const prod = (state.hygieneParentale[panel]||[]).find(x=>x.id==id);
   // Retirer du stock lié
   if(prod) {
+    const stIds=(state.stocks||[]).filter(s=>s.hygieneId==id).map(s=>s.id);
     state.stocks = (state.stocks||[]).filter(s=>s.hygieneId!=id);
     state.courses = (state.courses||[]).filter(c=>c.hygieneId!=id);
-    save('stocks'); save('courses');
+    state.urgences = (state.urgences||[]).filter(u=>u.hygieneId!=id && !stIds.includes(u.stockId));
+    save('stocks'); save('courses'); save('urgences');
   }
   state.hygieneParentale[panel] = (state.hygieneParentale[panel]||[]).filter(x=>x.id!=id);
   save('hygieneParentale');
@@ -28297,6 +28765,8 @@ function cycleHygieneAlerte(panel, id) {
   renderHygiene();
   if(document.getElementById('page-stocks')?.classList.contains('active')) renderStocks();
   if(document.getElementById('page-courses')?.classList.contains('active')) renderCourses();
+  if(document.getElementById('page-urgences')?.classList.contains('active')) renderUrgences();
+  updateBadges();
   const lbl = {ok:'✅ OK',faible:'⚠️ Faible',critique:'🔴 Critique'}[prod.alerte];
   showToast(`${prod.nom} → ${lbl}`);
 }
@@ -29875,6 +30345,7 @@ function validerAchatUrgent() {
   (state.courses||[]).forEach(cr => {
     if (!cr.done) {
       if ((u.stockId && (cr.hygieneId == u.stockId || cr.stockId == u.stockId)) ||
+          (s && s.hygieneId && cr.hygieneId == s.hygieneId) ||
           (cr.nom && cr.nom.toLowerCase() === u.nom.toLowerCase())) {
         cr.done = true;
         courseSynced = true;
@@ -29940,6 +30411,16 @@ function syncUrgenceFromStock(stockId, deleted=false) {
   }
 
   const urg = state.urgences.find(u => u.stockId == stockId);
+  const bas = (s.alerte === 'faible' || s.alerte === 'critique');
+  const pctDef = s.alerte === 'critique' ? 10 : 30;
+
+  if (!urg && bas && s.hygieneId) {
+    // Produit d'hygiène faible/épuisé → apparaît automatiquement dans les achats urgents
+    state.urgences.push({id: Date.now()+Math.floor(Math.random()*1000), stockId: s.id, hygieneId: s.hygieneId, nom: s.nom, cat: s.cat,
+      prix: s.prix||0, qtyActuelle: s.qty||'', qtyCible:'', qtyPct: s.qtyPct!==undefined ? s.qtyPct : pctDef,
+      achete:false, dateAjout: new Date().toISOString().split('T')[0]});
+    save('urgences');
+  }
 
   if (urg) {
     // Mettre à jour les infos de l'urgence existante
@@ -29948,6 +30429,8 @@ function syncUrgenceFromStock(stockId, deleted=false) {
     urg.prix = s.prix || urg.prix;
     urg.qtyActuelle = s.qty || urg.qtyActuelle;
     if (s.qtyPct !== undefined) urg.qtyPct = s.qtyPct;
+    else if (bas && s.hygieneId) urg.qtyPct = pctDef;
+    if (bas && s.hygieneId && urg.achete) { urg.achete = false; delete urg.dateAchat; } // à nouveau épuisé
 
     // Si le stock est redevenu OK ou parfait → marquer acheté (ou retirer)
     if (s.alerte === 'ok' || !s.alerte) {
@@ -29959,7 +30442,7 @@ function syncUrgenceFromStock(stockId, deleted=false) {
 
   // ── courses liées au stock (via hygieneId) → sync statut done ──
   (state.courses||[]).forEach(cr => {
-    if (cr.hygieneId == stockId || (cr.nom === s.nom && cr.origine && cr.origine.includes('Hygiène'))) {
+    if ((s.hygieneId && cr.hygieneId == s.hygieneId) || (cr.nom === s.nom && cr.origine && cr.origine.includes('Hygiène'))) {
       cr.done = (s.alerte === 'ok' || !s.alerte);
     }
   });
