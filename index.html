@@ -1012,6 +1012,11 @@ tr:hover td { background:var(--bg); }
           <span class="nav-lbl" data-fr="Mon Enfant" data-en="My Child">Mon Enfant</span>
           <span class="nav-tip">Mon Enfant</span>
         </div>
+        <div class="nav-item" onclick="showPage('strategie')">
+          <i class="fa-solid fa-chess fa-fw"></i>
+          <span class="nav-lbl">Stratégie</span>
+          <span class="nav-tip">Stratégie</span>
+        </div>
         <div class="nav-item" onclick="showPage('objectifs')">
           <i class="fa-solid fa-bullseye fa-fw"></i>
           <span class="nav-lbl" data-fr="Objectifs" data-en="Goals">Objectifs</span>
@@ -1206,6 +1211,44 @@ tr:hover td { background:var(--bg); }
       <div class="card-title">🏆 Performance des locataires</div>
       <canvas id="chart-loc-perf"></canvas>
       <div id="dash-loc-perf-empty" style="display:none;color:var(--text3);text-align:center;padding:24px;font-size:.8rem">Les scores apparaissent dès qu'un premier loyer est encaissé (bouton 💰 Encaisser dans Biens Locatifs).</div>
+    </div>
+  </div>
+
+  <!-- ── GRAPHIQUES : dettes, objectifs, engagements, maintenance, flux, crypto, stratégie ── -->
+  <div class="grid2" style="margin-top:16px">
+    <div class="chart-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px"><div class="card-title" style="margin:0">💳 Dettes &amp; créances</div></div>
+      <div id="dash-detcre-resume" style="font-size:.78rem;color:var(--text2);margin-bottom:8px"></div><canvas id="chart-det-cre"></canvas>
+    </div>
+    <div class="chart-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px"><div class="card-title" style="margin:0">🎯 Objectifs : progression</div><div id="dash-per-obj" style="display:flex;gap:4px;flex-wrap:wrap"></div></div>
+      <div id="dash-obj-note" style="font-size:.78rem;color:var(--text2);margin-bottom:8px;font-style:italic"></div><canvas id="chart-obj-prog"></canvas>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="chart-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px"><div class="card-title" style="margin:0">🤝 Aides &amp; soutiens versés</div><div id="dash-per-eng" style="display:flex;gap:4px;flex-wrap:wrap"></div></div>
+      <div id="dash-eng-resume" style="font-size:.78rem;color:var(--text2);margin-bottom:8px"></div><canvas id="chart-eng-aides"></canvas>
+    </div>
+    <div class="chart-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px"><div class="card-title" style="margin:0">🔧 Maintenance : créées vs résolues</div><div id="dash-per-maint" style="display:flex;gap:4px;flex-wrap:wrap"></div></div>
+      <canvas id="chart-maint-dash"></canvas>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="chart-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px"><div class="card-title" style="margin:0">💹 Flux financiers</div><div id="dash-per-flux" style="display:flex;gap:4px;flex-wrap:wrap"></div></div>
+      <div id="dash-flux-resume" style="font-size:.78rem;color:var(--text2);margin-bottom:8px"></div><canvas id="chart-flux-dash"></canvas>
+    </div>
+    <div class="chart-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px"><div class="card-title" style="margin:0">₿ Portefeuille crypto (XAF)</div></div>
+      <div id="dash-crypto-resume" style="font-size:.78rem;color:var(--text2);margin-bottom:8px"></div><div id="dash-crypto-empty" style="display:none;color:var(--text3);font-size:.8rem;padding:16px;text-align:center">Aucun actif crypto — ajoutez-en dans Trésorerie → ₿ Crypto.</div><canvas id="chart-crypto-perf"></canvas>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="chart-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px"><div class="card-title" style="margin:0">🧭 Stratégie : avancement par axe</div></div>
+      <div id="dash-strat-resume" style="font-size:.78rem;color:var(--text2);margin-bottom:8px"></div><div id="dash-strat-empty" style="display:none;color:var(--text3);font-size:.8rem;padding:16px;text-align:center">Définissez votre vision et vos axes dans la rubrique 🧭 Stratégie.</div><canvas id="chart-strategie"></canvas>
     </div>
   </div>
 
@@ -1459,6 +1502,16 @@ tr:hover td { background:var(--bg); }
 </div>
 
 <!-- ═══════════════════ OBJECTIFS ═══════════════════ -->
+<div id="page-strategie" class="page">
+  <div class="page-header-row">
+    <div class="page-header">
+      <div class="page-title">🧭 Stratégie</div>
+      <div class="page-sub">Vision → axes → politiques → tactiques → indicateurs → revue</div>
+    </div>
+  </div>
+  <div id="strategie-content"></div>
+</div>
+
 <div id="page-objectifs" class="page">
   <div class="page-header-row">
     <div class="page-header">
@@ -1468,6 +1521,7 @@ tr:hover td { background:var(--bg); }
     <button class="btn btn-primary" onclick="openModal('modal-objectif')">+ <span data-fr="Nouvel objectif" data-en="New goal">Nouvel objectif</span></button>
   </div>
 
+  <div id="obj-analyse"></div>
   <div class="grid2">
     <div>
       <div style="font-weight:800;font-size:1rem;margin-bottom:14px">⚡ <span data-fr="Court terme (0-3 mois)" data-en="Short term (0-3 months)">Court terme (0-3 mois)</span></div>
@@ -1478,6 +1532,11 @@ tr:hover td { background:var(--bg); }
       <div id="obj-long"></div>
     </div>
   </div>
+  <details id="obj-arch-details" class="card" style="margin-top:16px;padding:12px 16px">
+    <summary style="cursor:pointer;font-weight:700">📦 Archives <span class="badge badge-gray" id="obj-arch-nb">0</span> <span style="font-weight:400;font-size:.72rem;color:var(--text3)">· rangés automatiquement après 1 mois</span></summary>
+    <div style="margin:10px 0"><button class="btn btn-outline btn-sm" onclick="archiverTermines('objectifs')">📦 Archiver maintenant les éléments terminés</button></div>
+    <div id="obj-arch-list"></div>
+  </details>
 </div>
 
 
@@ -1553,7 +1612,13 @@ tr:hover td { background:var(--bg); }
     <div class="kpi purple"><div class="kpi-icon">⏰</div><div class="kpi-val" id="det-urgent">0</div><div class="kpi-label">Échéances &lt; 7 jours</div></div>
     <div class="kpi green"><div class="kpi-icon">✅</div><div class="kpi-val" id="det-regle-kpi">0</div><div class="kpi-label">Réglées ce mois</div></div>
   </div>
+  <div id="detcre-d"></div>
   <div id="dettes-list"></div>
+  <details id="det-arch-details" class="card" style="margin-top:16px;padding:12px 16px">
+    <summary style="cursor:pointer;font-weight:700">📦 Archives <span class="badge badge-gray" id="det-arch-nb">0</span> <span style="font-weight:400;font-size:.72rem;color:var(--text3)">· rangés automatiquement après 1 mois</span></summary>
+    <div style="margin:10px 0"><button class="btn btn-outline btn-sm" onclick="archiverTermines('dettes')">📦 Archiver maintenant les éléments terminés</button></div>
+    <div id="det-arch-list"></div>
+  </details>
 </div>
 
 <!-- ═══════════════════ MAINTENANCE ═══════════════════ -->
@@ -1571,8 +1636,14 @@ tr:hover td { background:var(--bg); }
     <div class="kpi green"><div class="kpi-icon">✅</div><div class="kpi-val" id="maint-done">0</div><div class="kpi-label">Résolues</div></div>
   </div>
   <!-- Filtres par bien -->
+  <div id="maint-analyse"></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px" id="maint-filtres"></div>
   <div id="maint-list"></div>
+  <details id="maint-arch-details" class="card" style="margin-top:16px;padding:12px 16px">
+    <summary style="cursor:pointer;font-weight:700">📦 Archives <span class="badge badge-gray" id="maint-arch-nb">0</span> <span style="font-weight:400;font-size:.72rem;color:var(--text3)">· rangés automatiquement après 1 mois</span></summary>
+    <div style="margin:10px 0"><button class="btn btn-outline btn-sm" onclick="archiverTermines('maintenance')">📦 Archiver maintenant les éléments terminés</button></div>
+    <div id="maint-arch-list"></div>
+  </details>
 </div>
 
 <!-- ═══════════════════ ENGAGEMENTS ═══════════════════ -->
@@ -1589,7 +1660,13 @@ tr:hover td { background:var(--bg); }
     <div class="kpi red"><div class="kpi-icon">⏰</div><div class="kpi-val" id="eng-urgent">0</div><div class="kpi-label">Urgents (< 3 jours)</div></div>
     <div class="kpi green"><div class="kpi-icon">✅</div><div class="kpi-val" id="eng-done">0</div><div class="kpi-label">Honorés</div></div>
   </div>
+  <div id="eng-analyse"></div>
   <div id="engagements-list"></div>
+  <details id="eng-arch-details" class="card" style="margin-top:16px;padding:12px 16px">
+    <summary style="cursor:pointer;font-weight:700">📦 Archives <span class="badge badge-gray" id="eng-arch-nb">0</span> <span style="font-weight:400;font-size:.72rem;color:var(--text3)">· rangés automatiquement après 1 mois</span></summary>
+    <div style="margin:10px 0"><button class="btn btn-outline btn-sm" onclick="archiverTermines('engagements')">📦 Archiver maintenant les éléments terminés</button></div>
+    <div id="eng-arch-list"></div>
+  </details>
 </div>
 
 <!-- ═══════════════════ RESSOURCES ═══════════════════ -->
@@ -1617,6 +1694,7 @@ tr:hover td { background:var(--bg); }
     <div class="kpi gold"><div class="kpi-icon">🏆</div><div class="kpi-val" id="flux-top-source">—</div><div class="kpi-label">Top source</div></div>
   </div>
 
+  <div id="flux-analyse"></div>
   <!-- Graphique répartition -->
   <div class="grid2" style="margin-bottom:20px">
     <div class="card">
@@ -1662,7 +1740,13 @@ tr:hover td { background:var(--bg); }
     <button class="filter-chip" data-cfilter="retard" onclick="setCrFilter(this)">🔴 En retard</button>
     <button class="filter-chip" data-cfilter="regle" onclick="setCrFilter(this)">✅ Réglées</button>
   </div>
+  <div id="detcre-c"></div>
   <div id="creances-list"></div>
+  <details id="cre-arch-details" class="card" style="margin-top:16px;padding:12px 16px">
+    <summary style="cursor:pointer;font-weight:700">📦 Archives <span class="badge badge-gray" id="cre-arch-nb">0</span> <span style="font-weight:400;font-size:.72rem;color:var(--text3)">· rangés automatiquement après 1 mois</span></summary>
+    <div style="margin:10px 0"><button class="btn btn-outline btn-sm" onclick="archiverTermines('creances')">📦 Archiver maintenant les éléments terminés</button></div>
+    <div id="cre-arch-list"></div>
+  </details>
 </div>
 
 <!-- ═══════════════════ LISTE DE COURSES ═══════════════════ -->
@@ -1734,6 +1818,7 @@ tr:hover td { background:var(--bg); }
     </div>
   </div>
 
+  <div id="tresor-analyse"></div>
   <!-- Onglets -->
   <div class="filter-row" style="margin-bottom:16px">
     <button class="filter-chip active" data-tfilter="all" onclick="setTresorFilter(this)">Tous</button>
@@ -2919,6 +3004,7 @@ tr:hover td { background:var(--bg); }
     </div>
     <div class="form-group"><label class="form-label">Date butoir</label><input class="form-input" type="date" id="eng-date"></div>
   </div>
+  <div class="form-group"><label class="form-label">💰 Montant (XAF) — si aide / soutien financier</label><input class="form-input" type="number" id="eng-montant" placeholder="0"></div>
   <div class="form-row">
     <div class="form-group"><label class="form-label">Priorité</label>
       <select class="form-select" id="eng-prio">
@@ -23438,7 +23524,7 @@ async function pollFirebase() {
   if(_fbPoll) return; _fbPoll = true;
   await flushFbQueue(); // d'abord renvoyer ce qui était en attente hors-ligne
   let changed = false;
-  const keys = ['stocks','budget','taches','locatifs','chantiers','events','child','childHealth','childMeds','childNotes','childActivites','objectifs','dettes','maintenance','engagements','ressources','creances','courses','tresorerie','routines','cryptos','depensesChantier','projetsMailson','depensesProjets','charges','hygieneParentale','historique','urgences'];
+  const keys = ['stocks','budget','taches','locatifs','chantiers','events','child','childHealth','childMeds','childNotes','childActivites','objectifs','dettes','maintenance','engagements','ressources','creances','courses','tresorerie','routines','cryptos','depensesChantier','projetsMailson','depensesProjets','charges','hygieneParentale','historique','urgences','strategie','cryptoMarche'];
   for(const k of keys) {
     if(typeof fbQueue[k]==='number') continue; // écriture locale en cours
     const fb = await fbRead(k, 5000);
@@ -23469,7 +23555,7 @@ const state = {
   chantiers: [], child: {nom:'',age:9,classe:'CE2'},
   childHealth: [], childMeds: [], childNotes: [], childActivites: [],
   objectifs: [], dettes: [], maintenance: [], engagements: [], events: [],
-  ressources: [], creances: [], courses: [], tresorerie: [], routines: [], cryptos: [], depensesChantier: [], projetsMailson: [], depensesProjets: [], charges: [], hygieneParentale: {}, historique: [], urgences: []
+  ressources: [], creances: [], courses: [], tresorerie: [], routines: [], cryptos: [], depensesChantier: [], projetsMailson: [], depensesProjets: [], charges: [], hygieneParentale: {}, historique: [], urgences: [], strategie: {}, cryptoMarche: {}
 };
 
 // ══ FIREBASE ══
@@ -23478,7 +23564,7 @@ const state = {
 
 async function loadAll() {
   setTimeout(() => hideSplashNow(), 5000);
-  const keys = ['stocks','budget','taches','locatifs','chantiers','events','child','childHealth','childMeds','childNotes','childActivites','objectifs','dettes','maintenance','engagements','ressources','creances','courses','tresorerie','routines','cryptos','depensesChantier','projetsMailson','depensesProjets','charges','hygieneParentale','historique','urgences'];
+  const keys = ['stocks','budget','taches','locatifs','chantiers','events','child','childHealth','childMeds','childNotes','childActivites','objectifs','dettes','maintenance','engagements','ressources','creances','courses','tresorerie','routines','cryptos','depensesChantier','projetsMailson','depensesProjets','charges','hygieneParentale','historique','urgences','strategie','cryptoMarche'];
   setSplashProgress(5, 'Connexion à Firebase…');
 
   let fbReachable = false, anyData = false, loaded = 0;
@@ -23712,6 +23798,7 @@ function renderPage(id) {
   if (id==='charges') renderCharges();
   if (id==='hygiene') renderHygiene();
   if (id==='urgences') renderUrgences();
+  if (id==='strategie') renderStrategie();
 }
 
 function renderAll() {
@@ -23963,6 +24050,593 @@ function addBudget() {
 function deleteBudget(i) { if(!confirm('Supprimer cette ligne de budget ?')) return; state.budget.splice(i,1); save('budget'); renderBudget(); showToast('Dépense supprimée'); }
 
 // ══ TACHES ══
+// ═══════════════════════════════════════════════════════════
+// COUCHE COMMUNE : périodes, comparaisons, graphiques, archives
+// ═══════════════════════════════════════════════════════════
+const ARCH_JOURS = 30; // un élément terminé est archivé après 1 mois
+const PER_DEF = {
+  sem:{n:7,b:7,lbl:'Sem.',full:'7 derniers jours'},
+  mois:{n:30,b:10,lbl:'Mois',full:'30 derniers jours'},
+  trim:{n:91,b:13,lbl:'Trim.',full:'3 derniers mois'},
+  an:{n:365,b:12,lbl:'Année',full:'12 derniers mois'},
+  tout:{n:3650,b:12,lbl:'Tout',full:'tout l\'historique'}
+};
+const _per = {};
+function perGet(k, def) {
+  if (!_per[k]) { let s=null; try { s = localStorage.getItem('hb_per_'+k); } catch(e){} _per[k] = (s && PER_DEF[s]) ? s : (def||'mois'); }
+  return _per[k];
+}
+function perSet(k, p, fn) {
+  _per[k] = p; try { localStorage.setItem('hb_per_'+k, p); } catch(e){}
+  if (fn && typeof window[fn] === 'function') window[fn]();
+}
+function perChips(k, fn, withTout, cur) {
+  const ops = ['sem','mois','trim','an'].concat(withTout ? ['tout'] : []);
+  return ops.map(p => `<button class="filter-chip ${cur===p?'active':''}" style="padding:3px 10px;font-size:.7rem" onclick="perSet('${k}','${p}','${fn}')">${PER_DEF[p].lbl}</button>`).join('');
+}
+function utcIdx(s) { const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||''); return m ? Math.round(Date.UTC(+m[1],+m[2]-1,+m[3])/86400000) : null; }
+function todayIdx() { return utcIdx(todayISO()); }
+function idDateISO(id) { const n=+id; return n>1e12 ? isoLocal(new Date(n)) : ''; }
+// off=0 : période courante (n derniers jours) ; off=1 : période précédente de même durée
+function inPer(dateISO, p, off) {
+  const di = utcIdx(dateISO); if (di===null) return false;
+  if (p==='tout') return !off;
+  const n = PER_DEF[p].n, t = todayIdx();
+  return di <= t - n*off && di > t - n*(off+1);
+}
+// fenêtre à venir (échéances) : aujourd'hui → +n jours
+function inFwd(dateISO, p) { const di=utcIdx(dateISO); if(di===null) return false; const t=todayIdx(); return di>=t && di<=t+PER_DEF[p].n; }
+function sumPer(items, dateFn, valFn, p, off) { return items.reduce((s,x)=> inPer(dateFn(x),p,off) ? s+(+valFn(x)||0) : s, 0); }
+// série par tranches (buckets) pour les graphiques
+function serie(items, dateFn, valFn, p, fwd) {
+  const t = todayIdx(); let n = PER_DEF[p].n; const b = PER_DEF[p].b;
+  if (p==='tout') {
+    const idx = items.map(x=>utcIdx(dateFn(x))).filter(x=>x!==null);
+    n = idx.length ? Math.min(3650, Math.max(30, t - Math.min.apply(null, idx) + 1)) : 30;
+  }
+  const len = n/b, start = fwd ? t : t-n+1;
+  const data = new Array(b).fill(0);
+  items.forEach(x => { const di=utcIdx(dateFn(x)); if(di===null) return; const o=di-start; if(o<0||o>=n) return; data[Math.min(b-1,Math.floor(o/len))] += (+valFn(x)||0); });
+  const labels = data.map((_,i)=>{ const dt=new Date((start+Math.round(i*len))*86400000); return _pad2(dt.getUTCDate())+'/'+_pad2(dt.getUTCMonth()+1); });
+  return {data, labels};
+}
+function cumul(arr) { let s=0; return arr.map(x=>(s+=x)); }
+function varHTML(cur, prev, goodUp) {
+  if (prev===undefined || prev===null) return '';
+  if (!cur && !prev) return '<span style="color:var(--text3)">— stable</span>';
+  if (!prev) return '<span style="color:var(--text3)">nouveau</span>';
+  const pc = Math.round((cur-prev)/Math.abs(prev)*100);
+  if (pc===0) return '<span style="color:var(--text3)">= stable</span>';
+  const col = goodUp===null ? 'var(--gold)' : ((pc>0)===goodUp ? 'var(--accent)' : 'var(--red)');
+  return `<span style="color:${col};font-weight:700">${pc>0?'▲ +':'▼ '}${pc}%</span> <span style="color:var(--text3)">vs préc.</span>`;
+}
+function tileHTML(lbl, val, cur, prev, goodUp) {
+  return `<div style="background:var(--bg2);border-radius:10px;padding:10px 12px"><div style="font-size:.66rem;color:var(--text3)">${lbl}</div><div style="font-family:var(--mono);font-weight:800;font-size:.95rem;word-break:break-word">${val}</div><div style="font-size:.66rem;min-height:1em">${varHTML(cur,prev,goodUp)}</div></div>`;
+}
+function mkChart(id, cfg) {
+  destroyChart(id);
+  const el = document.getElementById('chart-'+id);
+  if (!el || !window.Chart) return null;
+  try { _charts[id] = new Chart(el, cfg); } catch(e) { console.warn('chart', id, e); }
+  return _charts[id];
+}
+function chScales(c, extra) {
+  return Object.assign({ x:{ticks:{color:c.text,maxRotation:0,autoSkip:true},grid:{color:c.grid}}, y:{ticks:{color:c.text},grid:{color:c.grid},beginAtZero:true} }, extra||{});
+}
+// carte « analyse » : en-tête + sélecteur de période + tuiles + note + canvas
+function analyseBox(elId, o) {
+  const el = document.getElementById(elId); if (!el) return false;
+  el.innerHTML = `<div class="card" style="margin-bottom:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <div class="card-title" style="margin:0">${o.title} <span style="font-size:.68rem;font-weight:400;color:var(--text3)">· ${PER_DEF[o.p].full}</span></div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap">${perChips(o.key,o.fn,!!o.tout,o.p)}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px">${o.tiles.join('')}</div>
+    ${o.alert||''}${o.note?`<div style="font-size:.78rem;color:var(--text2);margin-bottom:10px">${o.note}</div>`:''}
+    ${o.canvas?`<div style="position:relative;height:${o.h||200}px"><canvas id="chart-${o.canvas}"></canvas></div>`:''}
+    ${o.extra||''}
+  </div>`;
+  return true;
+}
+
+// ── Archives génériques (élément terminé → archivé après ARCH_JOURS jours) ──
+function _archAuto(list, isDone, df) {
+  const arr = state[list]; if (!Array.isArray(arr)) return false;
+  const t = new Date(); t.setHours(0,0,0,0); let ch = false;
+  arr.forEach((x,i) => {
+    if (!x.id) { x.id = Date.now()+i; ch = true; }
+    if (isDone(x)) {
+      if (!x[df]) { x[df] = todayISO(); ch = true; }
+      if (!x.archive) { const d=parseISO(x[df]); if (d && daysBetween(t,d) >= ARCH_JOURS) { x.archive = true; x.archiveDate = todayISO(); ch = true; } }
+    } else if (x[df] || x.archive) { delete x[df]; if (x.archive) { x.archive = false; delete x.archiveDate; } ch = true; }
+  });
+  if (ch) save(list);
+  return ch;
+}
+const ARCH_CFG = {
+  maintenance:{pre:'maint',render:'renderMaintenance',done:m=>!!m.done,df:'doneDate',row:m=>`${MAINT_ICONS[m.type]||'🔧'} ${m.desc} <small style="color:var(--text3)">· ${m.bien||m.locatif||''}${m.cout?' · '+fmtXAF(+m.cout):''}</small>`},
+  dettes:{pre:'det',render:'renderDettes',done:d=>d.statut==='réglé',df:'dateReglement',row:d=>`💳 ${d.nom} <small style="color:var(--text3)">· ${fmtXAF(+d.montant||0)}</small>`},
+  creances:{pre:'cre',render:'renderCreances',done:c=>!!c.regle,df:'dateReglement',row:c=>`📋 ${c.nom} <small style="color:var(--text3)">· ${fmtXAF(+c.montant||0)}</small>`},
+  engagements:{pre:'eng',render:'renderEngagements',done:e=>!!e.done,df:'doneDate',row:e=>`🤝 ${e.personne||'?'} — ${e.desc||''}${e.montant?` <small style="color:var(--text3)">· ${fmtXAF(+e.montant)}</small>`:''}`},
+  objectifs:{pre:'obj',render:'renderObjectifs',done:o=>(o.pct||0)>=100,df:'atteintDate',row:o=>`🎯 ${o.nom} <small style="color:var(--text3)">· ${o.cat||''}</small>`}
+};
+function renderArchiveList(list) {
+  const cfg = ARCH_CFG[list]; if (!cfg) return;
+  const el = document.getElementById(cfg.pre+'-arch-list'), nb = document.getElementById(cfg.pre+'-arch-nb');
+  const arch = (state[list]||[]).filter(x=>x.archive);
+  if (nb) nb.textContent = arch.length;
+  if (!el) return;
+  if (!arch.length) { el.innerHTML = `<div style="color:var(--text3);font-size:.8rem;padding:8px">Aucun élément archivé</div>`; return; }
+  arch.sort((a,b)=>(b[cfg.df]||b.archiveDate||'').localeCompare(a[cfg.df]||a.archiveDate||''));
+  const years = {};
+  arch.forEach(x => { const y=(x[cfg.df]||x.archiveDate||'').slice(0,4)||'—'; (years[y]=years[y]||[]).push(x); });
+  el.innerHTML = Object.keys(years).sort().reverse().map(y => `
+    <div style="font-size:.72rem;font-weight:700;color:var(--text2);margin:10px 0 4px">Bilan ${y} — ${years[y].length} élément${years[y].length>1?'s':''}</div>
+    ${years[y].slice(0,60).map(x=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--border);font-size:.8rem">
+      <div style="flex:1;min-width:0">${cfg.row(x)}<div style="font-size:.66rem;color:var(--text3)">terminé le ${isoToFR(x[cfg.df])||'—'} · archivé le ${isoToFR(x.archiveDate)||'—'}</div></div>
+      <button class="btn btn-outline btn-icon btn-sm" title="Restaurer" onclick="restaurerItem('${list}','${x.id}')">↩️</button>
+      <button class="btn btn-outline btn-icon btn-sm" title="Supprimer définitivement" onclick="supprimerArchiveItem('${list}','${x.id}')">🗑️</button>
+    </div>`).join('')}`).join('');
+}
+function _archRefresh(list) {
+  save(list);
+  const cfg = ARCH_CFG[list]; if (cfg && typeof window[cfg.render]==='function') window[cfg.render]();
+  updateBadges(); try { renderDashboard(); } catch(e){}
+}
+function archiverItem(list, id) {
+  const x=(state[list]||[]).find(y=>String(y.id)===String(id)); if(!x) return;
+  x.archive=true; x.archiveDate=todayISO(); _archRefresh(list); showToast('📦 Archivé');
+}
+function restaurerItem(list, id) {
+  const x=(state[list]||[]).find(y=>String(y.id)===String(id)); if(!x) return;
+  const cfg=ARCH_CFG[list]; x.archive=false; delete x.archiveDate;
+  if (cfg && cfg.done(x)) x[cfg.df]=todayISO(); // repart pour 1 mois avant ré-archivage
+  _archRefresh(list); showToast('↩️ Restauré');
+}
+function supprimerArchiveItem(list, id) {
+  if (!confirm('Supprimer définitivement cet élément archivé ? Cette action est irréversible.')) return;
+  state[list]=(state[list]||[]).filter(y=>String(y.id)!==String(id)); _archRefresh(list); showToast('🗑️ Supprimé');
+}
+function archiverTermines(list) {
+  const cfg=ARCH_CFG[list]; if(!cfg) return; let n=0;
+  (state[list]||[]).forEach(x=>{ if(cfg.done(x)&&!x.archive){ x.archive=true; x.archiveDate=todayISO(); if(!x[cfg.df]) x[cfg.df]=todayISO(); n++; } });
+  if(!n) return showToast('ℹ️ Rien à archiver');
+  _archRefresh(list); showToast(`📦 ${n} élément(s) archivé(s)`);
+}
+
+// ═══ Analyses par rubrique ═══
+function _bienDe(m) { return m.bien||m.locatif||'?'; }
+function maintSeries(p) {
+  const it = state.maintenance||[];
+  const cr = serie(it, m=>idDateISO(m.id)||m.date, ()=>1, p);
+  const rs = serie(it.filter(m=>m.done&&m.doneDate), m=>m.doneDate, ()=>1, p);
+  return {labels:cr.labels, creees:cr.data, resolues:rs.data};
+}
+function renderMaintAnalyse() {
+  const p = perGet('maint'), it = state.maintenance||[];
+  const done = it.filter(m=>m.done && m.doneDate);
+  const cur = sumPer(done,m=>m.doneDate,()=>1,p,0), prv = sumPer(done,m=>m.doneDate,()=>1,p,1);
+  const cout = sumPer(done,m=>m.doneDate,m=>m.cout,p,0), coutP = sumPer(done,m=>m.doneDate,m=>m.cout,p,1);
+  const nouv = sumPer(it,m=>idDateISO(m.id)||m.date,()=>1,p,0), nouvP = sumPer(it,m=>idDateISO(m.id)||m.date,()=>1,p,1);
+  const delai = (off) => { const l=done.filter(m=>inPer(m.doneDate,p,off)&&idDateISO(m.id)); return l.length ? Math.round(l.reduce((a,m)=>a+Math.max(0,daysBetween(parseISO(m.doneDate),parseISO(idDateISO(m.id)))),0)/l.length*10)/10 : 0; };
+  const dm = delai(0), dmP = delai(1);
+  const parBien = {}; it.filter(m=>inPer(idDateISO(m.id)||m.date,p,0)).forEach(m=>{ const b=_bienDe(m); parBien[b]=(parBien[b]||0)+1; });
+  const top = Object.entries(parBien).sort((a,b)=>b[1]-a[1])[0];
+  const ouvertes = it.filter(m=>!m.done).length;
+  analyseBox('maint-analyse', {title:'📊 Performance maintenance', key:'maint', fn:'renderMaintAnalyse', p,
+    tiles:[tileHTML('Résolues',cur,cur,prv,true), tileHTML('Nouvelles pannes',nouv,nouv,nouvP,false), tileHTML('Délai moyen',dm?dm+' j':'—',dm,dmP,false), tileHTML('Coût des travaux',fmtXAF(cout),cout,coutP,false), tileHTML('Encore ouvertes',ouvertes,ouvertes,undefined,null)],
+    note: top ? `🏠 Bien le plus sollicité : <strong>${top[0]}</strong> (${top[1]} intervention${top[1]>1?'s':''}).` : '',
+    canvas:'maint-an'});
+  const s = maintSeries(p), c = getChartColors();
+  mkChart('maint-an',{type:'bar',data:{labels:s.labels,datasets:[{label:'Créées',data:s.creees,backgroundColor:'#CA6702aa',borderRadius:4},{label:'Résolues',data:s.resolues,backgroundColor:'#2D6A4F',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:c.text}}},scales:chScales(c,{y:{ticks:{color:c.text,precision:0},grid:{color:c.grid},beginAtZero:true}})}});
+}
+
+// ── Flux financiers ──
+function _fluxAll() { const a=state.ressources||[]; a.forEach(r=>{ if(!r.type) r.type=(FLUX_CAT[r.source]?.type)||'entree'; }); return a; }
+function fluxSeries(p) {
+  const a=_fluxAll();
+  const e=serie(a.filter(r=>r.type==='entree'),r=>r.date,r=>r.montant,p);
+  const d=serie(a.filter(r=>r.type==='depense'),r=>r.date,r=>r.montant,p);
+  return {labels:e.labels, entrees:e.data, depenses:d.data, solde:cumul(e.data.map((x,i)=>x-d.data[i]))};
+}
+function renderFluxAnalyse(allRaw) {
+  const p = perGet('flux','mois'), a = allRaw || _fluxAll();
+  const E=a.filter(r=>r.type==='entree'), D=a.filter(r=>r.type==='depense');
+  const e=sumPer(E,r=>r.date,r=>r.montant,p,0), eP=sumPer(E,r=>r.date,r=>r.montant,p,1);
+  const d=sumPer(D,r=>r.date,r=>r.montant,p,0), dP=sumPer(D,r=>r.date,r=>r.montant,p,1);
+  const net=e-d, netP=eP-dP, tx=e>0?Math.round(net/e*100):0, txP=eP>0?Math.round(netP/eP*100):0;
+  // historique 6 mois civils
+  const rows=[]; const now=new Date();
+  for(let k=0;k<6;k++){ const dt=new Date(now.getFullYear(),now.getMonth()-k,1); const key=dt.getFullYear()+'-'+_pad2(dt.getMonth()+1);
+    const me=E.filter(r=>(r.date||'').startsWith(key)).reduce((s,r)=>s+(+r.montant||0),0), md=D.filter(r=>(r.date||'').startsWith(key)).reduce((s,r)=>s+(+r.montant||0),0);
+    rows.push(`<tr><td>${_pad2(dt.getMonth()+1)}/${dt.getFullYear()}</td><td style="color:var(--accent)">${fmtXAF(me)}</td><td style="color:var(--red)">${fmtXAF(md)}</td><td style="font-weight:700;color:${me-md>=0?'var(--accent)':'var(--red)'}">${me-md>=0?'+':''}${fmtXAF(me-md)}</td></tr>`); }
+  analyseBox('flux-analyse',{title:'📊 Flux par période', key:'flux', fn:'renderRessources', p, tout:true,
+    tiles:[tileHTML('Entrées',fmtXAF(e),e,eP,true), tileHTML('Dépenses',fmtXAF(d),d,dP,false), tileHTML('Solde net',(net>=0?'+':'')+fmtXAF(net),net,netP,true), tileHTML("Taux d'épargne",tx+' %',tx,txP,true)],
+    note: p==='tout'?'':`La liste ci-dessous affiche uniquement la période choisie (${PER_DEF[p].full}). Choisissez « Tout » pour voir l'historique complet.`,
+    canvas:'flux-an',
+    extra:`<details style="margin-top:12px"><summary style="cursor:pointer;font-size:.78rem;font-weight:700">🗓️ Historique des 6 derniers mois</summary><div style="overflow-x:auto"><table style="width:100%;font-size:.78rem;border-collapse:collapse;margin-top:8px"><thead><tr style="text-align:left;color:var(--text3)"><th>Mois</th><th>Entrées</th><th>Dépenses</th><th>Solde</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></details>`});
+  const s=fluxSeries(p), c=getChartColors();
+  mkChart('flux-an',{type:'bar',data:{labels:s.labels,datasets:[{label:'Entrées',data:s.entrees,backgroundColor:'#2D6A4F',borderRadius:4},{label:'Dépenses',data:s.depenses,backgroundColor:'#C0392B',borderRadius:4},{type:'line',label:'Solde cumulé',data:s.solde,borderColor:'#3B82F6',backgroundColor:'#3B82F6',tension:.3,pointRadius:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:c.text}}},scales:chScales(c)}});
+}
+
+// ── Dettes & créances : vue d'ensemble ──
+function detCreCalc(p) {
+  const D=(state.dettes||[]).filter(d=>d.statut!=='réglé'), C=(state.creances||[]).filter(c=>!c.regle);
+  const rD=d=>(+d.montant||0)-(+d.regle||0), rC=c=>(+c.montant||0)-(+c.montantRegle||0);
+  const t=todayISO();
+  return {
+    D,C,rD,rC,
+    aPayer:D.filter(d=>d.date&&inFwd(d.date,p)).reduce((s,d)=>s+rD(d),0),
+    aRecevoir:C.filter(c=>c.date&&inFwd(c.date,p)).reduce((s,c)=>s+rC(c),0),
+    retardD:D.filter(d=>d.date&&d.date<t).reduce((s,d)=>s+rD(d),0),
+    retardC:C.filter(c=>c.date&&c.date<t).reduce((s,c)=>s+rC(c),0),
+    totD:D.reduce((s,d)=>s+rD(d),0), totC:C.reduce((s,c)=>s+rC(c),0)
+  };
+}
+function renderDetCreAll() { renderDetCreAnalyse('d'); renderDetCreAnalyse('c'); try{ renderCharts(); }catch(e){} }
+function renderDetCreAnalyse(box) {
+  const p = perGet('detcre','mois'), k = detCreCalc(p);
+  const regD0=sumPer((state.dettes||[]).filter(d=>d.statut==='réglé'&&d.dateReglement),d=>d.dateReglement,d=>d.montant,p,0), regD1=sumPer((state.dettes||[]).filter(d=>d.statut==='réglé'&&d.dateReglement),d=>d.dateReglement,d=>d.montant,p,1);
+  const regC0=sumPer((state.creances||[]).filter(c=>c.regle&&c.dateReglement),c=>c.dateReglement,c=>c.montant,p,0), regC1=sumPer((state.creances||[]).filter(c=>c.regle&&c.dateReglement),c=>c.dateReglement,c=>c.montant,p,1);
+  const net=k.aRecevoir-k.aPayer;
+  analyseBox('detcre-'+box,{title:"📊 Vue d'ensemble dettes & créances", key:'detcre', fn:'renderDetCreAll', p,
+    tiles:[tileHTML('À payer (échéances)',fmtXAF(k.aPayer),k.aPayer,undefined,null), tileHTML('À recevoir (échéances)',fmtXAF(k.aRecevoir),k.aRecevoir,undefined,null), tileHTML('Solde net prévu',(net>=0?'+':'')+fmtXAF(net),net,undefined,null), tileHTML('En retard (dettes)',fmtXAF(k.retardD),k.retardD,undefined,null), tileHTML('Dettes réglées',fmtXAF(regD0),regD0,regD1,true), tileHTML('Créances encaissées',fmtXAF(regC0),regC0,regC1,true)],
+    note:`Échéances des ${PER_DEF[p].n} prochains jours · « réglé / encaissé » = sur la période passée de même durée.`,
+    canvas:'detcre-'+box, h:180});
+  const a=serie(k.D.filter(d=>d.date),d=>d.date,k.rD,p,true), b=serie(k.C.filter(c=>c.date),c=>c.date,k.rC,p,true), c=getChartColors();
+  mkChart('detcre-'+box,{type:'bar',data:{labels:a.labels,datasets:[{label:'Dettes à payer',data:a.data,backgroundColor:'#C0392B',borderRadius:4},{label:'Créances à recevoir',data:b.data,backgroundColor:'#2D6A4F',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:c.text}}},scales:chScales(c)}});
+}
+
+// ── Objectifs : note de motivation par période ──
+function noteMotivation(p, cur, prev, moy) {
+  const T = {
+    sem:[`🎉 ${cur} objectif(s) atteint(s) cette semaine : l'élan est là, gardez le rythme.`,`💪 Progression moyenne de ${moy}%. Une action de 15 minutes aujourd'hui vaut mieux qu'un grand plan demain.`,`🌱 Nouvelle semaine, nouveau départ : choisissez UN objectif et avancez-le de 10%.`],
+    mois:[`🏆 ${cur} objectif(s) atteint(s) ce mois-ci${cur>prev?' — mieux que le mois précédent':''}. Vous construisez votre discipline.`,`🚀 Vous avancez (moyenne ${moy}%). Terminez ce qui est à 80% avant d'en ouvrir un autre.`,`🔥 Un mois sans objectif atteint n'est pas un échec : c'est le moment de découper en étapes plus petites.`],
+    trim:[`🌟 ${cur} objectif(s) atteint(s) sur le trimestre. Les grands résultats naissent de la constance.`,`📈 Moyenne de ${moy}% sur vos objectifs en cours : le sprint final commence maintenant.`,`🧭 Trimestre à relancer : revoyez votre vision (rubrique Stratégie) et recentrez-vous sur 3 priorités.`],
+    an:[`👑 ${cur} objectif(s) atteint(s) sur 12 mois : mesurez le chemin parcouru, vous avez de quoi être fier.`,`⛰️ Moyenne de ${moy}% : l'année n'est pas finie, la dernière ligne droite compte double.`,`🌅 Une année pour tout reconstruire : fixez 3 objectifs clairs et datés, le reste suivra.`],
+    tout:[`🏅 ${cur} objectif(s) atteint(s) au total. Chaque réussite passée prouve que vous en êtes capable.`,`📈 Continuez : vos objectifs en cours sont à ${moy}% en moyenne.`,`🌱 Commencez petit : le premier objectif atteint change tout.`]
+  }[p] || [];
+  const i = cur>0 ? 0 : (moy>=40 ? 1 : 2);
+  return T[i] || '';
+}
+function objStats(p) {
+  const O=state.objectifs||[];
+  const atteints=O.filter(o=>o.atteintDate);
+  const cur=sumPer(atteints,o=>o.atteintDate,()=>1,p,0), prv=sumPer(atteints,o=>o.atteintDate,()=>1,p,1);
+  const enCours=O.filter(o=>(o.pct||0)<100);
+  const moy=enCours.length?Math.round(enCours.reduce((s,o)=>s+(o.pct||0),0)/enCours.length):0;
+  const total=O.length, taux=total?Math.round(O.filter(o=>(o.pct||0)>=100).length/total*100):0;
+  return {O,enCours,cur,prv,moy,taux,total};
+}
+function objProgCfg(c, enCours) {
+  const l=[...enCours].sort((a,b)=>(b.pct||0)-(a.pct||0)).slice(0,8);
+  return {type:'bar',data:{labels:l.map(o=>o.nom.length>22?o.nom.slice(0,21)+'…':o.nom),datasets:[{label:'Avancement %',data:l.map(o=>o.pct||0),backgroundColor:l.map(o=>(o.pct||0)>=75?'#2D6A4F':(o.pct||0)>=40?'#CA6702':'#C0392B'),borderRadius:4}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{max:100,ticks:{color:c.text,callback:v=>v+'%'},grid:{color:c.grid},beginAtZero:true},y:{ticks:{color:c.text},grid:{color:c.grid}}}}};
+}
+function renderObjAnalyse() {
+  const p=perGet('obj'), s=objStats(p), c=getChartColors();
+  analyseBox('obj-analyse',{title:'📊 Performance des objectifs', key:'obj', fn:'renderObjectifs', p, tout:true,
+    tiles:[tileHTML('Atteints',s.cur,s.cur,s.prv,true), tileHTML('En cours',s.enCours.length,s.enCours.length,undefined,null), tileHTML('Progression moyenne',s.moy+' %',s.moy,undefined,null), tileHTML('Taux de réussite',s.taux+' %',s.taux,undefined,null)],
+    note:`<strong>${noteMotivation(p,s.cur,s.prv,s.moy)}</strong>`,
+    canvas:s.enCours.length?'obj-an':'', h:Math.max(120,Math.min(8,s.enCours.length)*34+40)});
+  if (s.enCours.length) mkChart('obj-an', objProgCfg(c, s.enCours));
+}
+
+// ── Engagements : aides & soutiens ──
+function _aides() { return (state.engagements||[]).filter(e=>+e.montant>0); }
+function _strat() { if(!state.strategie||typeof state.strategie!=='object'||Array.isArray(state.strategie)) state.strategie={}; return state.strategie; }
+function setPlafondAides(v2) { _strat().plafondAides=+v2||0; save('strategie'); renderEngAnalyse(); }
+function aidesBilan(p) {
+  const A=_aides(), done=A.filter(e=>e.done&&e.doneDate);
+  const verse=sumPer(done,e=>e.doneDate,e=>e.montant,p,0), verseP=sumPer(done,e=>e.doneDate,e=>e.montant,p,1);
+  const promis=A.filter(e=>!e.done).reduce((s,e)=>s+(+e.montant||0),0);
+  const entrees=sumPer(_fluxAll().filter(r=>r.type==='entree'),r=>r.date,r=>r.montant,p,0);
+  const part=entrees>0?Math.round(verse/entrees*100):null;
+  const v30=sumPer(done,e=>e.doneDate,e=>e.montant,'mois',0);
+  const plaf=+_strat().plafondAides||0;
+  const cumul2={}; done.forEach(e=>{ const k=e.personne||'?'; cumul2[k]=(cumul2[k]||0)+(+e.montant||0); });
+  const top=Object.entries(cumul2).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const totalCumul=done.reduce((s,e)=>s+(+e.montant||0),0);
+  const alerte=(plaf>0&&v30>plaf) ? `⚠️ Plafond mensuel dépassé : ${fmtXAF(v30)} versés sur 30 jours (plafond ${fmtXAF(plaf)}).` : (part!==null&&part>20 ? `⚠️ Les aides représentent ${part}% de vos entrées sur la période : vérifiez que vous ne vous mettez pas en difficulté.` : '');
+  return {verse,verseP,promis,entrees,part,v30,plaf,top,totalCumul,alerte,done};
+}
+function renderEngAnalyse() {
+  const p=perGet('eng'), b=aidesBilan(p), E=state.engagements||[];
+  const hon=sumPer(E.filter(e=>e.done&&e.doneDate),e=>e.doneDate,()=>1,p,0), honP=sumPer(E.filter(e=>e.done&&e.doneDate),e=>e.doneDate,()=>1,p,1);
+  analyseBox('eng-analyse',{title:'📊 Suivi des engagements & aides', key:'eng', fn:'renderEngAnalyse', p, tout:true,
+    tiles:[tileHTML('Engagements honorés',hon,hon,honP,true), tileHTML('Aides versées',fmtXAF(b.verse),b.verse,b.verseP,null), tileHTML('Aides promises',fmtXAF(b.promis),b.promis,undefined,null), tileHTML('Part de vos entrées',b.part===null?'—':b.part+' %',b.part||0,undefined,null), tileHTML('Total cumulé versé',fmtXAF(b.totalCumul),b.totalCumul,undefined,null)],
+    alert:b.alerte?`<div style="background:rgba(192,57,43,.12);border:1px solid var(--red);border-radius:8px;padding:8px 12px;font-size:.78rem;color:var(--red);font-weight:700;margin-bottom:10px">${b.alerte}</div>`:'',
+    note:(b.top.length?`🙋 Principaux bénéficiaires : ${b.top.map(t=>`<strong>${t[0]}</strong> (${fmtXAF(t[1])})`).join(' · ')}<br>`:'')+`<label style="font-size:.72rem;color:var(--text3)">Plafond mensuel d'aides (XAF) : <input type="number" value="${b.plaf||''}" placeholder="non défini" style="width:120px;padding:3px 6px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text)" onchange="setPlafondAides(this.value)"></label>`,
+    canvas:'eng-an', h:170});
+  const s=serie(b.done,e=>e.doneDate,e=>e.montant,p), c=getChartColors();
+  mkChart('eng-an',{type:'bar',data:{labels:s.labels,datasets:[{label:'Aides versées (XAF)',data:s.data,backgroundColor:'#CA6702',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:chScales(c)}});
+}
+
+// ── Trésorerie : opérations par période ──
+function renderTresorAnalyse() {
+  const el=document.getElementById('tresor-analyse'); if(!el) return;
+  if (tresorFilter==='crypto') { if (typeof renderCryptoAnalyse==='function') renderCryptoAnalyse(); else el.innerHTML=''; return; }
+  const p=perGet('tresor','mois'), it=(state.tresorerie||[]).filter(x=>tresorFilter==='all'||x.compte===tresorFilter);
+  const CR=it.filter(x=>x.type==='credit'), DB=it.filter(x=>x.type!=='credit');
+  const e=sumPer(CR,x=>x.date,x=>x.montant,p,0), eP=sumPer(CR,x=>x.date,x=>x.montant,p,1);
+  const d=sumPer(DB,x=>x.date,x=>x.montant,p,0), dP=sumPer(DB,x=>x.date,x=>x.montant,p,1);
+  const alertes=[]; ['visa','moov','epargne'].forEach(cp=>{ const s=(state.tresorerie||[]).filter(x=>x.compte===cp).reduce((a,x)=>x.type==='credit'?a+(+x.montant||0):a-(+x.montant||0),0); if(s<0) alertes.push(`${TRESOR_LABELS[cp]||cp} : solde négatif (${fmtXAF(s)})`); });
+  analyseBox('tresor-analyse',{title:'📊 Mouvements de trésorerie', key:'tresor', fn:'renderTresorerie', p, tout:true,
+    tiles:[tileHTML('Entrées',fmtXAF(e),e,eP,true), tileHTML('Sorties',fmtXAF(d),d,dP,false), tileHTML('Solde de la période',((e-d)>=0?'+':'')+fmtXAF(e-d),e-d,eP-dP,true)],
+    alert:alertes.length?`<div style="background:rgba(192,57,43,.12);border:1px solid var(--red);border-radius:8px;padding:8px 12px;font-size:.78rem;color:var(--red);font-weight:700;margin-bottom:10px">⚠️ ${alertes.join(' · ')}</div>`:'',
+    note:p==='tout'?'':`La liste affiche la période choisie. « Tout » montre l'historique complet (les soldes ci-dessus incluent toujours tout).`,
+    canvas:'tresor-an', h:170});
+  const a=serie(CR,x=>x.date,x=>x.montant,p), b=serie(DB,x=>x.date,x=>x.montant,p), c=getChartColors();
+  mkChart('tresor-an',{type:'bar',data:{labels:a.labels,datasets:[{label:'Entrées',data:a.data,backgroundColor:'#2D6A4F',borderRadius:4},{label:'Sorties',data:b.data,backgroundColor:'#C0392B',borderRadius:4},{type:'line',label:'Solde cumulé',data:cumul(a.data.map((x,i)=>x-b.data[i])),borderColor:'#3B82F6',backgroundColor:'#3B82F6',tension:.3,pointRadius:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:c.text}}},scales:chScales(c)}});
+}
+
+// ── Tableau de bord : graphiques supplémentaires ──
+function renderDashExtras2(c) {
+  [['obj',true],['maint',false],['flux',true],['eng',true]].forEach(([k,t])=>{ const el=document.getElementById('dash-per-'+k); if(el) el.innerHTML=perChips(k,'renderCharts',t,perGet(k,'mois')); });
+  const setT=(id,html)=>{ const e=document.getElementById(id); if(e) e.innerHTML=html; };
+  // 1. Dettes & créances
+  const k=detCreCalc('mois');
+  setT('dash-detcre-resume', `À payer : <strong style="color:var(--red)">${fmtXAF(k.totD)}</strong> · À recevoir : <strong style="color:var(--accent)">${fmtXAF(k.totC)}</strong> · Position nette : <strong>${(k.totC-k.totD>=0?'+':'')+fmtXAF(k.totC-k.totD)}</strong>`);
+  mkChart('det-cre',{type:'bar',data:{labels:['Dettes restantes','Créances à recevoir','Dettes en retard','Créances en retard'],datasets:[{data:[k.totD,k.totC,k.retardD,k.retardC],backgroundColor:['#C0392B','#2D6A4F','#7B241C','#CA6702'],borderRadius:4}]},options:{responsive:true,plugins:{legend:{display:false}},scales:chScales(c)}});
+  // 2. Objectifs
+  const po=perGet('obj'), so=objStats(po);
+  setT('dash-obj-note', noteMotivation(po,so.cur,so.prv,so.moy));
+  if (so.enCours.length) mkChart('obj-prog', objProgCfg(c, so.enCours)); else destroyChart('obj-prog');
+  // 3. Aides
+  const pe=perGet('eng'), be=aidesBilan(pe);
+  setT('dash-eng-resume', `Versé : <strong>${fmtXAF(be.verse)}</strong>${be.part!==null?` (${be.part}% des entrées)`:''} · Promis : ${fmtXAF(be.promis)}${be.alerte?`<br><span style="color:var(--red);font-weight:700">${be.alerte}</span>`:''}`);
+  const se=serie(be.done,e=>e.doneDate,e=>e.montant,pe);
+  mkChart('eng-aides',{type:'bar',data:{labels:se.labels,datasets:[{label:'Aides versées',data:se.data,backgroundColor:'#CA6702',borderRadius:4}]},options:{responsive:true,plugins:{legend:{display:false}},scales:chScales(c)}});
+  // 4. Maintenance
+  const pm=perGet('maint'), sm=maintSeries(pm);
+  mkChart('maint-dash',{type:'bar',data:{labels:sm.labels,datasets:[{label:'Créées',data:sm.creees,backgroundColor:'#CA6702aa',borderRadius:4},{label:'Résolues',data:sm.resolues,backgroundColor:'#2D6A4F',borderRadius:4}]},options:{responsive:true,plugins:{legend:{labels:{color:c.text}}},scales:chScales(c,{y:{ticks:{color:c.text,precision:0},grid:{color:c.grid},beginAtZero:true}})}});
+  // 5. Flux
+  const pf=perGet('flux','mois'), sf=fluxSeries(pf), E=_fluxAll();
+  const fe=sumPer(E.filter(r=>r.type==='entree'),r=>r.date,r=>r.montant,pf,0), fd=sumPer(E.filter(r=>r.type==='depense'),r=>r.date,r=>r.montant,pf,0);
+  setT('dash-flux-resume', `Entrées <strong style="color:var(--accent)">${fmtXAF(fe)}</strong> · Dépenses <strong style="color:var(--red)">${fmtXAF(fd)}</strong> · Solde <strong>${(fe-fd>=0?'+':'')+fmtXAF(fe-fd)}</strong>`);
+  mkChart('flux-dash',{type:'bar',data:{labels:sf.labels,datasets:[{label:'Entrées',data:sf.entrees,backgroundColor:'#2D6A4F',borderRadius:4},{label:'Dépenses',data:sf.depenses,backgroundColor:'#C0392B',borderRadius:4},{type:'line',label:'Solde cumulé',data:sf.solde,borderColor:'#3B82F6',backgroundColor:'#3B82F6',tension:.3,pointRadius:2}]},options:{responsive:true,plugins:{legend:{labels:{color:c.text}}},scales:chScales(c)}});
+  // 6-7. Crypto & stratégie (modules ajoutés plus bas)
+  if (typeof renderDashCrypto==='function') renderDashCrypto(c);
+  if (typeof renderDashStrategie==='function') renderDashStrategie(c);
+}
+
+// ═══════════════════════════════════════════════════════════
+// 🧭 STRATÉGIE : vision → axes → politiques → tactiques → indicateurs → revue
+// ═══════════════════════════════════════════════════════════
+function escH(s) { return String(s==null?'':s).replace(/[&<>"]/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])); }
+function clampPct(x) { return Math.max(0, Math.min(100, Math.round(x))); }
+function _sf() {
+  const S=_strat();
+  ['axes','politiques','tactiques','revues'].forEach(k=>{ if(!Array.isArray(S[k])) S[k]=[]; });
+  if (typeof S.vision!=='string') S.vision='';
+  return S;
+}
+// Mini-formulaire modal générique (champs : text, textarea, date, number, select)
+function formModal(title, fields, onSave) {
+  const old=document.getElementById('form-modal'); if(old) old.remove();
+  const ov=document.createElement('div'); ov.id='form-modal';
+  ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99000;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto';
+  ov.onclick=e=>{ if(e.target===ov) ov.remove(); };
+  const inp='width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);font-size:.85rem;font-family:inherit';
+  const body=fields.map(fd=>{
+    const val=escH(fd.value==null?'':fd.value);
+    let ctl;
+    if (fd.type==='select') ctl=`<select id="fm-${fd.id}" style="${inp}">${fd.options.map(o=>`<option value="${escH(o[0])}" ${String(o[0])===String(fd.value)?'selected':''}>${escH(o[1])}</option>`).join('')}</select>`;
+    else if (fd.type==='textarea') ctl=`<textarea id="fm-${fd.id}" rows="3" style="${inp}" placeholder="${escH(fd.ph||'')}">${val}</textarea>`;
+    else ctl=`<input id="fm-${fd.id}" type="${fd.type||'text'}" value="${val}" style="${inp}" placeholder="${escH(fd.ph||'')}">`;
+    return `<div style="margin-bottom:10px"><label style="font-size:.72rem;color:var(--text3);display:block;margin-bottom:3px">${fd.label}</label>${ctl}</div>`;
+  }).join('');
+  ov.innerHTML=`<div style="background:var(--card);border-radius:16px;padding:20px;width:100%;max-width:440px;max-height:90vh;overflow:auto"><div style="font-weight:800;margin-bottom:12px">${title}</div>${body}<div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-outline" style="flex:1" id="fm-cancel">Annuler</button><button class="btn btn-primary" style="flex:1" id="fm-ok">💾 Enregistrer</button></div></div>`;
+  document.body.appendChild(ov);
+  ov.querySelector('#fm-cancel').onclick=()=>ov.remove();
+  ov.querySelector('#fm-ok').onclick=()=>{ const vals={}; fields.forEach(fd=>{ vals[fd.id]=(ov.querySelector('#fm-'+fd.id).value||'').trim(); }); if(onSave(vals)!==false) ov.remove(); };
+}
+
+// ── Indicateurs calculés automatiquement à partir de vos données ──
+const INDIC_DEF = {
+  aucun:{lbl:'— Aucun (selon mes tactiques seulement)', fn:()=>null},
+  epargne:{lbl:"💰 Taux d'épargne (cible 20 %)", fn:()=>{
+    const A=_fluxAll(), e=sumPer(A.filter(r=>r.type==='entree'),r=>r.date,r=>r.montant,'mois',0), d=sumPer(A.filter(r=>r.type==='depense'),r=>r.date,r=>r.montant,'mois',0);
+    if(!e) return {score:0,txt:'aucune entrée sur 30 jours'};
+    const tx=(e-d)/e*100; return {score:clampPct(tx/20*100), txt:`épargne ${Math.round(tx)}% sur 30 j (cible 20%)`}; }},
+  objectifs:{lbl:'🎯 Avancement des objectifs', fn:()=>{ const O=state.objectifs||[]; if(!O.length) return {score:0,txt:'aucun objectif'}; const m=Math.round(O.reduce((s,o)=>s+(o.pct||0),0)/O.length); return {score:clampPct(m),txt:`avancement moyen ${m}%`}; }},
+  locatif:{lbl:"🏢 Taux d'encaissement des loyers", fn:()=>{ const o=(state.locatifs||[]).filter(l=>l.statut==='occupé'); if(!o.length) return {score:0,txt:'aucun bien occupé'}; const n=o.filter(l=>l.paiement==='payé').length; return {score:clampPct(n/o.length*100),txt:`${n}/${o.length} loyers à jour`}; }},
+  taches:{lbl:'✅ Taux de réalisation des tâches', fn:()=>{ const T=state.taches||[]; if(!T.length) return {score:0,txt:'aucune tâche'}; const n=T.filter(t=>t.done).length; return {score:clampPct(n/T.length*100),txt:`${n}/${T.length} tâches terminées`}; }},
+  chantiers:{lbl:'🔨 Chantiers menés à terme', fn:()=>{ const C=state.chantiers||[]; if(!C.length) return {score:0,txt:'aucun chantier'}; const n=C.filter(x=>x.statut==='terminé').length; return {score:clampPct(n/C.length*100),txt:`${n}/${C.length} chantiers terminés`}; }},
+  dettes:{lbl:'💳 Dettes soldées', fn:()=>{ const D=state.dettes||[]; if(!D.length) return {score:100,txt:'aucune dette'}; const n=D.filter(d=>d.statut==='réglé').length; return {score:clampPct(n/D.length*100),txt:`${n}/${D.length} dettes soldées`}; }}
+};
+function tactPct(t) {
+  const S={'à faire':0,'en cours':50,'fait':100};
+  if (t.objId) { const o=(state.objectifs||[]).find(x=>String(x.id)===String(t.objId)); if(o) return o.pct||0; }
+  if (t.tacheId) { const k=(state.taches||[]).find(x=>String(x.id)===String(t.tacheId)); if(k) return k.done?100:0; }
+  return S[t.statut]||0;
+}
+function stratScores() {
+  const S=_sf();
+  return S.axes.map(a=>{
+    const ts=S.tactiques.filter(t=>String(t.axeId)===String(a.id));
+    const tAvg=ts.length?Math.round(ts.reduce((s,t)=>s+tactPct(t),0)/ts.length):null;
+    const def=INDIC_DEF[a.indic]; const ind=(def&&a.indic!=='aucun')?def.fn():null;
+    let score=0; if(tAvg!==null&&ind) score=Math.round((tAvg+ind.score)/2); else if(tAvg!==null) score=tAvg; else if(ind) score=ind.score;
+    return {a,ts,tAvg,ind,score};
+  });
+}
+function stratMoyenne() { const sc=stratScores(); return sc.length?Math.round(sc.reduce((s,x)=>s+x.score,0)/sc.length):0; }
+
+function stratVisionForm() {
+  const S=_sf();
+  formModal('🌟 Ma vision', [
+    {id:'vision',label:'Ma vision (où je veux être dans 3 à 5 ans)',type:'textarea',value:S.vision,ph:'Ex : Vivre de mes revenus immobiliers, offrir un foyer stable à ma fille…'},
+    {id:'horizon',label:'Horizon',value:S.horizon||'',ph:'Ex : 2030'},
+    {id:'valeurs',label:'Mes valeurs (séparées par des virgules)',value:S.valeurs||'',ph:'Ex : Discipline, famille, intégrité'}
+  ], v2=>{ S.vision=v2.vision; S.horizon=v2.horizon; S.valeurs=v2.valeurs; save('strategie'); renderStrategie(); showToast('✅ Vision enregistrée'); });
+}
+function stratAxeForm(id) {
+  const S=_sf(), a=id?S.axes.find(x=>String(x.id)===String(id)):null;
+  formModal(a?'✏️ Modifier l\'axe':'➕ Nouvel axe stratégique', [
+    {id:'nom',label:'Nom de l\'axe',value:a?a.nom:'',ph:'Ex : Patrimoine & revenus'},
+    {id:'icon',label:'Icône (emoji)',value:a?a.icon:'🎯'},
+    {id:'desc',label:'Objectif stratégique de cet axe',type:'textarea',value:a?a.desc:'',ph:'Ex : Atteindre 5 sources de revenus stables'},
+    {id:'indic',label:'Indicateur automatique',type:'select',value:a?a.indic:'aucun',options:Object.keys(INDIC_DEF).map(k=>[k,INDIC_DEF[k].lbl])}
+  ], v2=>{
+    if(!v2.nom){ showToast('❌ Nom requis'); return false; }
+    if(a){ a.nom=v2.nom; a.icon=v2.icon||'🎯'; a.desc=v2.desc; a.indic=v2.indic; }
+    else S.axes.push({id:Date.now(),nom:v2.nom,icon:v2.icon||'🎯',desc:v2.desc,indic:v2.indic});
+    save('strategie'); renderStrategie();
+  });
+}
+function stratAxeDel(id) {
+  if(!confirm('Supprimer cet axe, ses politiques et ses tactiques ? (Les objectifs et tâches liés ne sont pas supprimés)')) return;
+  const S=_sf(); S.axes=S.axes.filter(a=>String(a.id)!==String(id)); S.politiques=S.politiques.filter(x=>String(x.axeId)!==String(id)); S.tactiques=S.tactiques.filter(x=>String(x.axeId)!==String(id));
+  save('strategie'); renderStrategie();
+}
+function stratPolForm(axeId, polId) {
+  const S=_sf(), po=polId?S.politiques.find(x=>String(x.id)===String(polId)):null;
+  formModal(po?'✏️ Modifier la politique':'📜 Nouvelle politique (règle de conduite)', [
+    {id:'texte',label:'Ma règle',type:'textarea',value:po?po.texte:'',ph:'Ex : J\'épargne 20 % de chaque entrée d\'argent'}
+  ], v2=>{ if(!v2.texte){ showToast('❌ Texte requis'); return false; } if(po) po.texte=v2.texte; else S.politiques.push({id:Date.now(),axeId,texte:v2.texte}); save('strategie'); renderStrategie(); });
+}
+function stratPolDel(id) { if(!confirm('Supprimer cette politique ?')) return; const S=_sf(); S.politiques=S.politiques.filter(x=>String(x.id)!==String(id)); save('strategie'); renderStrategie(); }
+function stratTactForm(axeId, tId) {
+  const S=_sf(), t=tId?S.tactiques.find(x=>String(x.id)===String(tId)):null;
+  const fields=[
+    {id:'titre',label:'Action concrète',value:t?t.titre:'',ph:'Ex : Ouvrir un compte d\'épargne dédié'},
+    {id:'echeance',label:'Échéance',type:'date',value:t?t.echeance:''},
+    {id:'statut',label:'Statut',type:'select',value:t?t.statut:'à faire',options:[['à faire','⬜ À faire'],['en cours','🟡 En cours'],['fait','✅ Fait']]}
+  ];
+  if(!t) fields.push({id:'lien',label:'Créer aussi dans l\'appli (le suivi se fera automatiquement)',type:'select',value:'',options:[['','— Non —'],['objectif','🎯 Un objectif'],['tache','✅ Une tâche']]});
+  fields.push({id:'note',label:'Note',type:'textarea',value:t?t.note:''});
+  formModal(t?'✏️ Modifier la tactique':'⚙️ Nouvelle tactique', fields, v2=>{
+    if(!v2.titre){ showToast('❌ Action requise'); return false; }
+    if(t){ t.titre=v2.titre; t.echeance=v2.echeance; t.statut=v2.statut; t.note=v2.note; }
+    else {
+      const nt={id:Date.now(),axeId,titre:v2.titre,echeance:v2.echeance,statut:v2.statut,note:v2.note};
+      if(v2.lien==='objectif'){
+        const long=v2.echeance && daysBetween(parseISO(v2.echeance),new Date())>90;
+        const o={id:Date.now()+1,nom:v2.titre,type:long?'long':'court',date:v2.echeance,pct:0,cat:'🎯 Autre',desc:'Créé depuis la Stratégie'};
+        state.objectifs.push(o); nt.objId=o.id; save('objectifs');
+      } else if(v2.lien==='tache'){
+        const k={id:Date.now()+2,nom:v2.titre,priorite:'moyenne',qui:'',date:v2.echeance,done:false};
+        state.taches.push(k); nt.tacheId=k.id; save('taches'); updateBadges();
+      }
+      S.tactiques.push(nt);
+    }
+    save('strategie'); renderStrategie();
+  });
+}
+function stratTactCycle(id) {
+  const S=_sf(), t=S.tactiques.find(x=>String(x.id)===String(id)); if(!t) return;
+  if (t.objId||t.tacheId) return showToast('ℹ️ Cette tactique suit automatiquement son objectif / sa tâche');
+  t.statut={'à faire':'en cours','en cours':'fait','fait':'à faire'}[t.statut]||'à faire';
+  save('strategie'); renderStrategie();
+}
+function stratTactDel(id) { if(!confirm('Supprimer cette tactique ?')) return; const S=_sf(); S.tactiques=S.tactiques.filter(x=>String(x.id)!==String(id)); save('strategie'); renderStrategie(); }
+function stratRevueForm() {
+  const S=_sf();
+  formModal('📝 Revue de stratégie', [
+    {id:'periode',label:'Type de revue',type:'select',value:'mensuelle',options:[['mensuelle','Mensuelle'],['trimestrielle','Trimestrielle'],['annuelle','Annuelle']]},
+    {id:'bien',label:'Ce qui a bien marché',type:'textarea'},
+    {id:'ajuster',label:'Ce qu\'il faut ajuster',type:'textarea'},
+    {id:'decisions',label:'Décisions pour la prochaine période',type:'textarea'}
+  ], v2=>{
+    const snap={}; stratScores().forEach(x=>{ snap[x.a.id]=x.score; });
+    const prev=S.revues.length?S.revues[S.revues.length-1]:null;
+    S.revues.push({id:Date.now(),date:todayISO(),periode:v2.periode,bien:v2.bien,ajuster:v2.ajuster,decisions:v2.decisions,score:stratMoyenne(),snap});
+    if(S.revues.length>60) S.revues=S.revues.slice(-60);
+    save('strategie'); renderStrategie();
+    showToast(prev?`✅ Revue enregistrée (score ${stratMoyenne()}% · ${stratMoyenne()-prev.score>=0?'+':''}${stratMoyenne()-prev.score} pts)`:'✅ Première revue enregistrée');
+  });
+}
+function stratRevueDel(id) { if(!confirm('Supprimer cette revue ?')) return; const S=_sf(); S.revues=S.revues.filter(x=>String(x.id)!==String(id)); save('strategie'); renderStrategie(); }
+function strategieModele() {
+  const S=_sf(); if(S.axes.length && !confirm('Des axes existent déjà. Ajouter quand même le modèle ?')) return;
+  const mk=(nom,icon,desc,indic,pols)=>{ const id=Date.now()+Math.floor(Math.random()*100000); S.axes.push({id,nom,icon,desc,indic}); pols.forEach((t,i)=>S.politiques.push({id:id+i+1,axeId:id,texte:t})); };
+  mk('Patrimoine & revenus','💰','Faire croître et sécuriser mes revenus','epargne',['Épargner une part fixe de chaque entrée d\'argent','Noter chaque dépense dans l\'appli']);
+  mk('Immobilier & chantiers','🏠','Des biens qui rapportent, des chantiers maîtrisés','locatif',['Encaisser chaque loyer à l\'échéance','Archiver et analyser chaque chantier terminé']);
+  mk('Famille & foyer','👨‍👩‍👧','Un foyer stable et serein','taches',['Garder les stocks essentiels au-dessus du seuil critique']);
+  mk('Développement personnel','🌱','Progresser chaque mois','objectifs',['Faire une revue de stratégie chaque mois']);
+  save('strategie'); renderStrategie(); showToast('✅ Modèle ajouté — adaptez-le à votre vision');
+}
+function stratRevueDue() {
+  const S=_sf(); if(!S.axes.length) return null;
+  const last=S.revues.length?S.revues[S.revues.length-1]:null;
+  if(!last) return {jours:null};
+  const j=daysBetween(parseISO(todayISO()),parseISO(last.date));
+  return j>=30 ? {jours:j} : null;
+}
+
+function renderStrategie() {
+  const el=document.getElementById('strategie-content'); if(!el) return;
+  const S=_sf(), sc=stratScores(), moy=stratMoyenne(), due=stratRevueDue();
+  const col=s=>s>=70?'var(--accent)':s>=40?'var(--gold)':'var(--red)';
+  const bar=(s)=>`<div class="progress-bar" style="height:7px"><div class="progress-fill" style="width:${s}%;background:${col(s)}"></div></div>`;
+  const st={'à faire':['⬜','var(--text3)'],'en cours':['🟡','var(--gold)'],'fait':['✅','var(--accent)']};
+  let html='';
+  // Vision
+  html+=`<div class="card" style="margin-bottom:16px;border-left:4px solid var(--gold)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">
+      <div style="flex:1;min-width:200px"><div class="card-title" style="margin:0 0 6px">🌟 Ma vision${S.horizon?` <span style="font-weight:400;font-size:.72rem;color:var(--text3)">· horizon ${escH(S.horizon)}</span>`:''}</div>
+      <div style="font-size:.9rem;line-height:1.5">${S.vision?escH(S.vision):'<span style="color:var(--text3)">Écrivez ici la vie que vous voulez bâtir dans 3 à 5 ans : tout le reste en découle.</span>'}</div>
+      ${S.valeurs?`<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${S.valeurs.split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span class="badge badge-purple">${escH(x)}</span>`).join('')}</div>`:''}</div>
+      <button class="btn btn-outline btn-sm" onclick="stratVisionForm()">✏️ ${S.vision?'Modifier':'Définir'}</button>
+    </div></div>`;
+  // Score global + revue
+  if (S.axes.length) {
+    html+=`<div class="card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+        <div class="card-title" style="margin:0">🎚️ Avancement global de la stratégie : <span style="color:${col(moy)}">${moy}%</span></div>
+        <button class="btn btn-primary btn-sm" onclick="stratRevueForm()">📝 Faire ma revue</button>
+      </div>${bar(moy)}
+      ${due?`<div style="margin-top:10px;font-size:.78rem;color:var(--gold);font-weight:700">⏰ ${due.jours===null?'Aucune revue faite pour l\'instant — faites la première.':`Dernière revue il y a ${due.jours} jours — il est temps d'en faire une.`}</div>`:''}
+    </div>`;
+  }
+  // Modèle si vide
+  if (!S.axes.length) html+=`<div class="card" style="margin-bottom:16px;text-align:center;padding:24px">
+    <div style="font-weight:700;margin-bottom:6px">Aucun axe stratégique</div>
+    <div style="font-size:.8rem;color:var(--text3);margin-bottom:12px">Un axe = un grand domaine de votre vie (patrimoine, famille, entreprise…). Chaque axe reçoit des règles (politiques), des actions (tactiques) et un indicateur automatique.</div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn btn-primary" onclick="stratAxeForm()">➕ Créer mon premier axe</button><button class="btn btn-outline" onclick="strategieModele()">✨ Partir d'un modèle (modifiable)</button></div></div>`;
+  // Axes
+  sc.forEach(x=>{
+    const a=x.a, pols=S.politiques.filter(p2=>String(p2.axeId)===String(a.id));
+    html+=`<div class="card" style="margin-bottom:16px;border-top:3px solid ${col(x.score)}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <div><div style="font-weight:800;font-size:1rem">${escH(a.icon||'🎯')} ${escH(a.nom)}</div>${a.desc?`<div style="font-size:.76rem;color:var(--text2);margin-top:2px">${escH(a.desc)}</div>`:''}</div>
+        <div style="display:flex;gap:6px;align-items:center"><span style="font-family:var(--mono);font-weight:800;font-size:1.1rem;color:${col(x.score)}">${x.score}%</span>
+        <button class="btn btn-outline btn-icon btn-sm" onclick="stratAxeForm(${a.id})">✏️</button><button class="btn btn-outline btn-icon btn-sm" onclick="stratAxeDel(${a.id})">🗑️</button></div>
+      </div>${bar(x.score)}
+      ${x.ind?`<div style="font-size:.72rem;color:var(--text3);margin-top:6px">📊 Indicateur : ${escH(INDIC_DEF[a.indic].lbl)} → <strong style="color:${col(x.ind.score)}">${escH(x.ind.txt)}</strong></div>`:''}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px">
+        <div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:.74rem;font-weight:700">📜 Politiques</span><button class="btn btn-outline btn-sm" style="padding:2px 8px" onclick="stratPolForm(${a.id})">+</button></div>
+          ${pols.map(po=>`<div style="display:flex;gap:6px;align-items:flex-start;font-size:.78rem;padding:4px 0;border-top:1px solid var(--border)"><span style="flex:1">${escH(po.texte)}</span><span style="cursor:pointer" onclick="stratPolForm(${a.id},${po.id})">✏️</span><span style="cursor:pointer" onclick="stratPolDel(${po.id})">🗑️</span></div>`).join('')||'<div style="font-size:.74rem;color:var(--text3)">Aucune règle</div>'}</div>
+        <div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:.74rem;font-weight:700">⚙️ Tactiques</span><button class="btn btn-outline btn-sm" style="padding:2px 8px" onclick="stratTactForm(${a.id})">+</button></div>
+          ${x.ts.map(t=>{ const pc=tactPct(t); const s2=pc>=100?'fait':(pc>0?'en cours':'à faire'); const si=st[t.objId||t.tacheId?s2:t.statut]||st['à faire'];
+            return `<div style="display:flex;gap:6px;align-items:flex-start;font-size:.78rem;padding:4px 0;border-top:1px solid var(--border)"><span style="cursor:pointer" onclick="stratTactCycle(${t.id})" title="Changer le statut">${si[0]}</span><span style="flex:1"><span ${pc>=100?'style="text-decoration:line-through;color:var(--text3)"':''}>${escH(t.titre)}</span>${t.echeance?` <small style="color:var(--text3)">· ${isoToFR(t.echeance)}</small>`:''}${t.objId?' <small>🎯</small>':''}${t.tacheId?' <small>✅</small>':''} <small style="color:var(--text3)">${pc}%</small></span><span style="cursor:pointer" onclick="stratTactForm(${a.id},${t.id})">✏️</span><span style="cursor:pointer" onclick="stratTactDel(${t.id})">🗑️</span></div>`; }).join('')||'<div style="font-size:.74rem;color:var(--text3)">Aucune action</div>'}</div>
+      </div></div>`;
+  });
+  if (S.axes.length) html+=`<div style="text-align:center;margin-bottom:16px"><button class="btn btn-outline" onclick="stratAxeForm()">➕ Ajouter un axe</button></div>`;
+  // Historique des revues
+  if (S.revues.length) {
+    const rv=[...S.revues].reverse().slice(0,8);
+    html+=`<div class="card"><div class="card-title">🗓️ Historique des revues</div>${rv.map((r,i)=>{ const prev=rv[i+1]; const d=prev?r.score-prev.score:null;
+      return `<details style="border-top:1px solid var(--border);padding:8px 0"><summary style="cursor:pointer;font-size:.82rem"><strong>${isoToFR(r.date)}</strong> · ${escH(r.periode)} · score <strong>${r.score}%</strong>${d!==null?` <span style="color:${d>=0?'var(--accent)':'var(--red)'};font-weight:700">${d>=0?'▲ +':'▼ '}${d} pts</span>`:''}</summary>
+      <div style="font-size:.78rem;margin-top:6px;line-height:1.5">${r.bien?`<div>👍 <strong>Bien :</strong> ${escH(r.bien)}</div>`:''}${r.ajuster?`<div>🔧 <strong>À ajuster :</strong> ${escH(r.ajuster)}</div>`:''}${r.decisions?`<div>✅ <strong>Décisions :</strong> ${escH(r.decisions)}</div>`:''}<div style="text-align:right"><span style="cursor:pointer;color:var(--text3)" onclick="stratRevueDel(${r.id})">🗑️ supprimer</span></div></div></details>`; }).join('')}</div>`;
+  }
+  el.innerHTML=html;
+}
+function renderDashStrategie(c) {
+  const sc=stratScores(), emp=document.getElementById('dash-strat-empty'), cv=document.getElementById('chart-strategie'), rs=document.getElementById('dash-strat-resume');
+  if (emp) emp.style.display=sc.length?'none':'block';
+  if (cv) cv.style.display=sc.length?'block':'none';
+  if (!sc.length) { if(rs) rs.textContent=''; destroyChart('strategie'); return; }
+  const due=stratRevueDue(), S=_sf();
+  if (rs) rs.innerHTML=`Avancement global <strong>${stratMoyenne()}%</strong>${S.vision?` · 🌟 ${escH(S.vision.length>90?S.vision.slice(0,89)+'…':S.vision)}`:''}${due?`<br><span style="color:var(--gold);font-weight:700">⏰ Revue de stratégie à faire</span>`:''}`;
+  const labels=sc.map(x=>(x.a.icon||'')+' '+x.a.nom);
+  const cfg = sc.length>=3
+    ? {type:'radar',data:{labels,datasets:[{label:'Avancement %',data:sc.map(x=>x.score),backgroundColor:'rgba(45,106,79,.25)',borderColor:'#2D6A4F',pointBackgroundColor:'#2D6A4F'}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{r:{min:0,max:100,ticks:{color:c.text,backdropColor:'transparent'},grid:{color:c.grid},angleLines:{color:c.grid},pointLabels:{color:c.text,font:{size:10}}}}}}
+    : {type:'bar',data:{labels,datasets:[{data:sc.map(x=>x.score),backgroundColor:'#2D6A4F',borderRadius:4}]},options:{indexAxis:'y',responsive:true,plugins:{legend:{display:false}},scales:{x:{max:100,ticks:{color:c.text},grid:{color:c.grid},beginAtZero:true},y:{ticks:{color:c.text},grid:{color:c.grid}}}}};
+  mkChart('strategie',cfg);
+}
+
 // ── Helpers dates (communs tâches / chantiers / locatifs) ──
 function _pad2(n){ return String(n).padStart(2,'0'); }
 function isoLocal(d){ return d.getFullYear()+'-'+_pad2(d.getMonth()+1)+'-'+_pad2(d.getDate()); }
@@ -24709,6 +25383,7 @@ function deleteChildActivite(i){ if(!confirm('Supprimer cette activité ?')) ret
 
 // ══ OBJECTIFS ══
 function renderObjectifs() {
+  _archAuto('objectifs',o=>(o.pct||0)>=100,'atteintDate');
   const catColors = {'💰 Finance':'gold','🏠 Immobilier':'blue','👨‍👩‍👧 Famille':'green','🏥 Santé':'red','📚 Éducation':'purple','🎯 Autre':'gray'};
   // S'assurer que chaque objectif a un id unique
   state.objectifs.forEach((o,i) => { if(!o.id) { o.id = Date.now()+i; } });
@@ -24741,8 +25416,9 @@ function renderObjectifs() {
     </div>`).join('') || `<div style="color:var(--text3);font-size:0.82rem;padding:12px">Aucun objectif</div>`;
 
   const sortDesc = arr => [...arr].sort((a,b) => (b.pct||0) - (a.pct||0));
-  document.getElementById('obj-court').innerHTML = render(sortDesc(state.objectifs.filter(o=>o.type==='court')));
-  document.getElementById('obj-long').innerHTML  = render(sortDesc(state.objectifs.filter(o=>o.type==='long')));
+  document.getElementById('obj-court').innerHTML = render(sortDesc(state.objectifs.filter(o=>o.type==='court'&&!o.archive)));
+  document.getElementById('obj-long').innerHTML  = render(sortDesc(state.objectifs.filter(o=>o.type==='long'&&!o.archive)));
+  renderObjAnalyse(); renderArchiveList('objectifs');
 }
 function updateObjPct(i) {
   // Gardé pour compatibilité
@@ -25065,7 +25741,9 @@ function sv(id, val) { const el = document.getElementById(id); if(el) el.value=v
 // DETTES
 // ══════════════════════════════════════════
 function renderDettes() {
+  _archAuto('dettes',d=>d.statut==='réglé','dateReglement');
   const dettes = state.dettes || [];
+  renderDetCreAnalyse('d'); renderArchiveList('dettes');
   const today  = new Date(); today.setHours(0,0,0,0);
 
   const nb      = dettes.filter(d=>d.statut!=='réglé').length;
@@ -25085,7 +25763,8 @@ function renderDettes() {
   const profilIcon = {fournisseur:'🏪',particulier:'👤',banque:'🏦',autre:'📦'};
   const moyenIcon  = {airtel:'📱',moov:'📱',especes:'💵',virement:'🏦',autre:'📦'};
 
-  document.getElementById('dettes-list').innerHTML = dettes.length ? dettes.map((d,i)=>{
+  document.getElementById('dettes-list').innerHTML = dettes.some(d=>!d.archive) ? dettes.map((d,i)=>{
+    if (d.archive) return '';
     const reste  = (+d.montant||0) - (+d.regle||0);
     const pct    = d.montant>0 ? Math.round((+d.regle/+d.montant)*100) : 0;
     const today2 = new Date(); today2.setHours(0,0,0,0);
@@ -25144,6 +25823,8 @@ function saveDette() {
     contact:mq('det-contact'), notes:mq('det-notes'),
     statut: regleVal >= montantVal && montantVal > 0 ? 'réglé' : 'en cours'
   };
+  const _o = (!isNaN(idx)&&idx>=0) ? state.dettes[idx] : null;
+  if (d.statut==='réglé') { d.dateReglement = (_o&&_o.dateReglement) || todayISO(); if(_o&&_o.archive){ d.archive=true; d.archiveDate=_o.archiveDate; } }
   if(!state.dettes) state.dettes=[];
   if(!isNaN(idx)&&idx>=0) state.dettes[idx]=d; else state.dettes.push(d);
   save('dettes'); closeModal('modal-dette'); renderDettes(); updateBadges(); renderDashboard();
@@ -25167,6 +25848,7 @@ function editDette(i) {
 function marquerRegle(i) {
   state.dettes[i].statut = 'réglé';
   state.dettes[i].regle  = state.dettes[i].montant;
+  state.dettes[i].dateReglement = todayISO();
   save('dettes'); renderDettes(); updateBadges(); showToast('✅ Dette marquée réglée !');
 }
 
@@ -25188,7 +25870,8 @@ const MAINT_ICONS = {plomberie:'🚰',electricite:'⚡',renovation:'🏗️',rep
 const URG_COL     = {critique:'var(--red)',haute:'var(--orange)',moyenne:'var(--gold)',basse:'var(--accent2)'};
 
 function renderMaintenance() {
-  const items = state.maintenance || [];
+  _archAuto('maintenance',m=>!!m.done,'doneDate');
+  const items = (state.maintenance || []).filter(m=>!m.archive);
   // Remplir select locatifs du modal
   const selLoc = document.getElementById('mnt-locatif');
   if(selLoc){
@@ -25209,13 +25892,14 @@ function renderMaintenance() {
     ['Tous', ...biens].map(b=>`<button class="btn btn-outline btn-sm" onclick="filterMaint('${b}')" id="mf-${b.replace(/\s/g,'_')}">${b}</button>`).join('');
 
   renderMaintenanceList('Tous');
+  renderMaintAnalyse(); renderArchiveList('maintenance');
 }
 
 let maintFilter = 'Tous';
 function filterMaint(b) { maintFilter = b; renderMaintenanceList(b); }
 
 function renderMaintenanceList(filter) {
-  const items = (state.maintenance||[]).filter(m=> filter==='Tous' || (m.bien||m.locatif||'?')===filter);
+  const items = (state.maintenance||[]).filter(m=> !m.archive && (filter==='Tous' || (m.bien||m.locatif||'?')===filter));
   const sorted = [...items].sort((a,b)=>{
     const order={critique:0,haute:1,moyenne:2,basse:3};
     return (order[a.urgence]||2)-(order[b.urgence]||2);
@@ -25235,6 +25919,7 @@ function renderMaintenanceList(filter) {
         ${m.notes?`<div style="font-size:.72rem;color:var(--text3);margin-top:2px;font-style:italic">${m.notes}</div>`:''}
       </div>
       <div style="display:flex;gap:6px">
+        ${m.done?`<button class="btn btn-outline btn-icon btn-sm" onclick="archiverItem('maintenance',${m.id})" title="Archiver">📦</button>`:''}
         <button class="btn btn-outline btn-sm" onclick="editMaint(${realIdx})">✏️</button>
         <button class="btn btn-outline btn-icon btn-sm" onclick="deleteMaint(${realIdx})">🗑️</button>
       </div>
@@ -25253,6 +25938,8 @@ function saveMaint() {
     cout: +v('mnt-cout')||0, date: v('mnt-date'),
     rappel: v('mnt-rappel'), notes: v('mnt-notes'), done: false
   };
+  const _old = (!isNaN(idx)&&idx>=0) ? state.maintenance[idx] : null;
+  if (_old) { m.done=_old.done; if(_old.doneDate) m.doneDate=_old.doneDate; if(_old.archive){ m.archive=true; m.archiveDate=_old.archiveDate; } }
   if(!state.maintenance) state.maintenance=[];
   if(!isNaN(idx)&&idx>=0) state.maintenance[idx]=m; else state.maintenance.push(m);
   save('maintenance'); closeModal('modal-maint'); renderMaintenance(); updateBadges();
@@ -25275,6 +25962,7 @@ function editMaint(i) {
 function toggleMaint(i) {
   if(!state.maintenance[i]) return;
   state.maintenance[i].done = !state.maintenance[i].done;
+  if (state.maintenance[i].done) state.maintenance[i].doneDate = todayISO(); else { delete state.maintenance[i].doneDate; state.maintenance[i].archive=false; }
   save('maintenance'); renderMaintenance(); updateBadges();
   showToast(state.maintenance[i].done ? '✅ Résolu !' : '↩️ Réouvert');
 }
@@ -25292,7 +25980,9 @@ const ENG_CAT_ICON = {financier:'💰',service:'🛠️',materiel:'📦',informa
 const ENG_PRIO_COL = {haute:'var(--red)',moyenne:'var(--gold)',basse:'var(--accent2)'};
 
 function renderEngagements() {
+  _archAuto('engagements',e=>!!e.done,'doneDate');
   const engs  = state.engagements || [];
+  renderEngAnalyse(); renderArchiveList('engagements');
   const today = new Date(); today.setHours(0,0,0,0);
 
   const total  = engs.filter(e=>!e.done).length;
@@ -25307,7 +25997,7 @@ function renderEngagements() {
   document.getElementById('eng-urgent').textContent = urgent;
   document.getElementById('eng-done').textContent   = done;
 
-  const sorted = [...engs].sort((a,b)=>{
+  const sorted = [...engs.filter(e=>!e.archive)].sort((a,b)=>{
     if(a.done!==b.done) return a.done?1:-1;
     const po={haute:0,moyenne:1,basse:2};
     return (po[a.prio]||1)-(po[b.prio]||1);
@@ -25331,12 +26021,14 @@ function renderEngagements() {
           ${urgTag}
           <span class="badge badge-${e.prio==='haute'?'red':e.prio==='moyenne'?'gold':'green'}">${e.prio}</span>
           ${e.date?`<span style="color:var(--text3)">📅 ${e.date}</span>`:''}
+          ${e.montant?`<span class="badge badge-gold">💰 ${fmtXAF(+e.montant)}</span>`:''}
           ${e.contact?`<span style="color:var(--text3)">📞 ${e.contact}</span>`:''}
         </div>
         ${e.notes?`<div style="font-size:.72rem;color:var(--text3);margin-top:2px;font-style:italic">${e.notes}</div>`:''}
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0">
         ${e.contact?`<button class="btn btn-outline btn-sm" onclick="rappelWA('${e.contact}','Bonjour ${e.personne||''}, je vous contacte concernant : ${e.desc}. Merci de votre compréhension.')">💬</button>`:''}
+        ${e.done?`<button class="btn btn-outline btn-icon btn-sm" onclick="archiverItem('engagements',${e.id})" title="Archiver">📦</button>`:''}
         <button class="btn btn-outline btn-sm" onclick="editEng(${realIdx})">✏️</button>
         <button class="btn btn-outline btn-icon btn-sm" onclick="deleteEng(${realIdx})">🗑️</button>
       </div>
@@ -25351,8 +26043,10 @@ function saveEngagement() {
     id: (!isNaN(idx)&&idx>=0) ? (state.engagements[idx]?.id||Date.now()) : Date.now(),
     personne, contact:v('eng-contact'), desc:v('eng-desc'),
     cat:v('eng-cat'), date:v('eng-date'), prio:v('eng-prio'),
-    rappel:v('eng-rappel'), notes:v('eng-notes'), done:false
+    rappel:v('eng-rappel'), notes:v('eng-notes'), done:false, montant:+v('eng-montant')||0
   };
+  const _old = (!isNaN(idx)&&idx>=0) ? state.engagements[idx] : null;
+  if (_old) { e.done=_old.done; if(_old.doneDate) e.doneDate=_old.doneDate; if(_old.archive){ e.archive=true; e.archiveDate=_old.archiveDate; } }
   if(!state.engagements) state.engagements=[];
   if(!isNaN(idx)&&idx>=0) state.engagements[idx]=e; else state.engagements.push(e);
   save('engagements'); closeModal('modal-engagement'); renderEngagements(); updateBadges(); renderDashboard();
@@ -25367,13 +26061,14 @@ function editEng(i) {
   sv('eng-personne',e.personne); sv('eng-contact',e.contact||'');
   sv('eng-desc',e.desc); sv('eng-cat',e.cat||'autre');
   sv('eng-date',e.date||''); sv('eng-prio',e.prio||'moyenne');
-  sv('eng-rappel',e.rappel||'0'); sv('eng-notes',e.notes||'');
+  sv('eng-rappel',e.rappel||'0'); sv('eng-notes',e.notes||''); sv('eng-montant',e.montant||'');
   openModal('modal-engagement');
 }
 
 function toggleEng(i) {
   if(!state.engagements[i]) return;
   state.engagements[i].done = !state.engagements[i].done;
+  if (state.engagements[i].done) state.engagements[i].doneDate = todayISO(); else { delete state.engagements[i].doneDate; state.engagements[i].archive=false; }
   save('engagements'); renderEngagements(); updateBadges();
   showToast(state.engagements[i].done ? '✅ Engagement honoré !' : '↩️ Réouvert');
 }
@@ -25381,7 +26076,7 @@ function deleteEng(i){ if(!confirm('Supprimer cet engagement ?')) return; state.
 function resetEngModal() {
   document.getElementById('eng-edit-id').value='';
   document.getElementById('meng-title').textContent='🤝 Nouvel engagement';
-  clearForm(['eng-personne','eng-contact','eng-desc','eng-date','eng-notes']);
+  clearForm(['eng-personne','eng-contact','eng-desc','eng-date','eng-notes','eng-montant']);
 }
 
 // ══════════════════════════════════════════
@@ -25437,6 +26132,9 @@ function checkRappels() {
   const today = new Date(); today.setHours(0,0,0,0);
   const alerts = [];
 
+  // Alertes crypto (variation 24 h / portefeuille)
+  try { cryptoAlertes().forEach(a=>alerts.push(a)); } catch(e){}
+
   // Dettes en retard
   (state.dettes||[]).forEach(d=>{
     if(d.statut==='réglé'||!d.date) return;
@@ -25453,6 +26151,12 @@ function checkRappels() {
 
   // Relances de loyer WhatsApp prêtes
   try { const nr=locatairesARelancer().length; if(nr) alerts.push({type:'danger',msg:`📨 ${nr} relance(s) WhatsApp de loyer prête(s) — voir Biens Locatifs`}); } catch(e){}
+
+  // Aides financières : alerte de surcharge
+  try { const ba=aidesBilan('mois'); if(ba.alerte) alerts.push({type:'warning',msg:'🤝 '+ba.alerte.replace('⚠️ ','')}); } catch(e){}
+
+  // Revue de stratégie à faire
+  try { const dr=stratRevueDue(); if(dr) alerts.push({type:'warning',msg:'🧭 Revue de stratégie à faire'+(dr.jours?` (dernière il y a ${dr.jours} j)`:'')}); } catch(e){}
 
   // Engagements urgents
   (state.engagements||[]).filter(e=>!e.done&&e.date).forEach(e=>{
@@ -25819,7 +26523,7 @@ function forceReloadFirebase() {
     'childHealth','childMeds','childNotes','childActivites','objectifs','dettes',
     'maintenance','engagements','ressources','creances','courses','tresorerie',
     'routines','cryptos','depensesChantier','projetsMailson','depensesProjets',
-    'charges','hygieneParentale','historique','urgences'];
+    'charges','hygieneParentale','historique','urgences','strategie','cryptoMarche'];
   keys.forEach(k => { try { localStorage.removeItem('hb_'+k); } catch(e){} });
   showToast('🔄 Rechargement depuis Firebase…');
   setTimeout(() => location.reload(), 800);
@@ -25972,6 +26676,7 @@ function renderDashExtras(c) {
 function renderCharts() {
   const c = getChartColors();
   try { renderDashExtras(c); } catch(e) { console.warn('renderDashExtras', e); }
+  try { renderDashExtras2(c); } catch(e) { console.warn('renderDashExtras2', e); }
 
   // ── Chart 1 : Répartition budget (Doughnut) ──
   destroyChart('budget');
@@ -26458,12 +27163,10 @@ function setFluxFilter(btn) {
 
 function renderRessources() {
   const q = (document.getElementById('res-search')?.value||'').toLowerCase();
-  let all = state.ressources || [];
-
-  // Enrichir avec le type si manquant (compatibilité anciens enregistrements)
-  all.forEach(r => {
-    if(!r.type) r.type = (FLUX_CAT[r.source]?.type) || 'entree';
-  });
+  const allRaw = _fluxAll();
+  const pF = perGet('flux','mois');
+  let all = pF==='tout' ? allRaw : allRaw.filter(r=>inPer(r.date,pF,0));
+  const nbMasques = allRaw.length - all.length;
 
   const entrees  = all.filter(r=>r.type==='entree');
   const depenses = all.filter(r=>r.type==='depense');
@@ -26488,6 +27191,7 @@ function renderRessources() {
 
   // Graphiques
   renderFluxCharts(entrees, depenses);
+  renderFluxAnalyse(allRaw);
 
   // Filtrer pour la liste
   let items = all;
@@ -26498,9 +27202,9 @@ function renderRessources() {
 
   const el = document.getElementById('ressources-list');
   if(!el) return;
-  if(!items.length) { el.innerHTML=`<div style="color:var(--text3);text-align:center;padding:40px">Aucun flux enregistré</div>`; return; }
+  if(!items.length) { el.innerHTML=`<div style="color:var(--text3);text-align:center;padding:40px">Aucun flux sur cette période${nbMasques?` · ${nbMasques} plus ancien(s) : choisissez « Tout »`:''}</div>`; return; }
 
-  el.innerHTML = `<div class="card" style="padding:0;overflow:hidden">
+  el.innerHTML = (nbMasques?`<div style="font-size:.72rem;color:var(--text3);margin-bottom:8px">${nbMasques} flux plus ancien(s) masqué(s) — choisissez « Tout » dans le sélecteur de période pour les voir.</div>`:'') + `<div class="card" style="padding:0;overflow:hidden">
     ${items.map((r,i)=>{
       const cat = FLUX_CAT[r.source] || {lbl:r.source||'Autre',type:r.type||'entree',col:'#888'};
       const isE = cat.type==='entree';
@@ -26634,7 +27338,9 @@ function setCrFilter(btn) {
 function renderCreances() {
   const q = (document.getElementById('cre-search')?.value||'').toLowerCase();
   const today = new Date(); today.setHours(0,0,0,0);
-  let items = state.creances || [];
+  _archAuto('creances',c=>!!c.regle,'dateReglement');
+  renderDetCreAnalyse('c'); renderArchiveList('creances');
+  let items = (state.creances || []).filter(c=>!c.archive);
   if(q) items = items.filter(c=>(c.nom||'').toLowerCase().includes(q)||(c.notes||'').toLowerCase().includes(q)||(c.tel||'').includes(q));
   if(crFilter==='attente') items = items.filter(c=>!c.regle && (!c.date || new Date(c.date)>=today));
   if(crFilter==='retard')  items = items.filter(c=>!c.regle && c.date && new Date(c.date)<today);
@@ -26804,6 +27510,7 @@ function saveCreance() {
     regle:        prev ? (prev.regle||false) : false,
     montantRegle: prev ? (prev.montantRegle||0) : 0,
     dateReglement:prev ? (prev.dateReglement||'') : '',
+    archive:prev ? !!prev.archive : false, archiveDate:prev ? (prev.archiveDate||'') : '',
     relances:     prev ? (prev.relances||[]) : [],
   };
   if(!state.creances) state.creances = [];
@@ -27343,6 +28050,7 @@ const TRESOR_COLORS = { visa:'var(--blue2)', moov:'var(--gold)', epargne:'var(--
 
 function renderTresorerie() {
   const items = state.tresorerie || [];
+  updateCryptoKpi();
 
   // KPIs comptes
   const solde = (compte) => items.filter(x=>x.compte===compte)
@@ -27361,6 +28069,7 @@ function renderTresorerie() {
 
   const list = document.getElementById('tresorerie-list');
   if (!list) return;
+  renderTresorAnalyse();
 
   // Onglet crypto
   if (tresorFilter === 'crypto') {
@@ -27369,10 +28078,12 @@ function renderTresorerie() {
   }
 
   const filtered = tresorFilter==='all' ? items : items.filter(x=>x.compte===tresorFilter);
-  const sorted = [...filtered].sort((a,b)=> (b.date||'').localeCompare(a.date||''));
+  const pT = perGet('tresor','mois');
+  const filteredP = pT==='tout' ? filtered : filtered.filter(x=>inPer(x.date,pT,0));
+  const sorted = [...filteredP].sort((a,b)=> (b.date||'').localeCompare(a.date||''));
 
   if (sorted.length === 0) {
-    list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text3)">Aucune opération. Cliquez sur <b>+ Ajouter</b> pour commencer.</div>';
+    list.innerHTML = `<div style="text-align:center;padding:40px;color:var(--text3)">${filtered.length?'Aucune opération sur cette période — choisissez « Tout » pour voir l\'historique.':'Aucune opération. Cliquez sur <b>+ Ajouter</b> pour commencer.'}</div>`;
     return;
   }
 
@@ -27394,13 +28105,11 @@ function renderTresorerie() {
     }).filter(Boolean).join('');
     // Ajouter un aperçu crypto si des actifs existent
     if ((state.cryptos||[]).length > 0) {
-      const totalInvesti = (state.cryptos||[]).reduce((s,c) => s+(c.qty*c.prixAchat),0);
-      const totalActuel  = (state.cryptos||[]).reduce((s,c) => s+(c.qty*(c.prixActuel||c.prixAchat)),0);
-      const pnl = totalActuel - totalInvesti;
+      const _t = cryptoTotaux(); const pnl = _t.pnl;
       list.innerHTML += `<div class="card" style="margin-bottom:16px;border-left:3px solid #F7931A;cursor:pointer" onclick="setTresorFilterById('crypto')">
         <div class="card-title" style="display:flex;justify-content:space-between;align-items:center">
           <span>₿ Portefeuille Crypto <span style="color:var(--text3)">(${(state.cryptos||[]).length} actifs)</span></span>
-          <span style="font-family:var(--mono);font-size:.78rem;color:${pnl>=0?'var(--accent)':'var(--red)'};font-weight:700">${pnl>=0?'+':''}$${pnl.toFixed(2)} P&L</span>
+          <span style="font-family:var(--mono);font-size:.78rem;color:${pnl>=0?'var(--accent)':'var(--red)'};font-weight:700">${pnl>=0?'+':'−'}${fmtCrypto(Math.abs(pnl))} P&amp;L</span>
         </div>
         <div style="font-size:.75rem;color:var(--text3);margin-top:4px">Cliquer pour voir le détail →</div>
       </div>`;
@@ -27610,54 +28319,126 @@ function deleteCrypto(id) {
   showToast('🗑️ Supprimé');
 }
 
+// ═══ Cours crypto en direct (CoinGecko, gratuit) — tout converti en FCFA ═══
+const CG_IDS = {BTC:'bitcoin',XRP:'ripple',XLM:'stellar',ETH:'ethereum',BNB:'binancecoin',SOL:'solana',ADA:'cardano',DOGE:'dogecoin'};
+function _cm() { if(!state.cryptoMarche||typeof state.cryptoMarche!=='object'||Array.isArray(state.cryptoMarche)) state.cryptoMarche={}; return state.cryptoMarche; }
+function fxUSDXAF() { const m=_cm(); return m.fx>0 ? m.fx : 600; }
+function fmtCrypto(n) { return new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(Math.round(n))+' XAF'; }
+function prixUnitXAF(cr) { const q=(_cm().prix||{})[cr.symbol]; return (q&&q.xaf>0) ? q.xaf : (cr.prixActuel||cr.prixAchat||0)*fxUSDXAF(); }
+function cryptoTotaux() {
+  const fx=fxUSDXAF(); let investi=0, valeur=0;
+  (state.cryptos||[]).forEach(cr=>{ investi += cr.qty*cr.prixAchat*fx; valeur += cr.qty*prixUnitXAF(cr); });
+  return {investi, valeur, pnl:valeur-investi, pct: investi>0 ? (valeur-investi)/investi*100 : 0};
+}
+let _cgBusy = false;
+async function majCoursCrypto(manual) {
+  if (_cgBusy) return;
+  if (!(state.cryptos||[]).length) { if(manual) showToast('ℹ️ Aucun actif crypto'); return; }
+  if (!navigator.onLine) { if(manual) showToast('📴 Hors ligne : derniers cours conservés'); return; }
+  const syms = [...new Set((state.cryptos||[]).map(c=>c.symbol).filter(s=>CG_IDS[s]))];
+  const ids = [...new Set(syms.concat(['BTC']).map(s=>CG_IDS[s]))];
+  _cgBusy = true;
+  try {
+    const ctl = new AbortController(); const to = setTimeout(()=>ctl.abort(), 10000);
+    const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids='+ids.join(',')+'&vs_currencies=usd,xaf&include_24hr_change=true', {signal:ctl.signal});
+    clearTimeout(to);
+    if (!r.ok) throw new Error('HTTP '+r.status);
+    const j = await r.json(); const m = _cm(); m.prix = m.prix || {};
+    Object.keys(CG_IDS).forEach(sym => { const d=j[CG_IDS[sym]]; if (d && d.xaf>0) m.prix[sym] = {usd:d.usd, xaf:d.xaf, chg:(d.xaf_24h_change!==undefined?d.xaf_24h_change:d.usd_24h_change)||0}; });
+    const b = m.prix.BTC; if (b && b.usd>0) m.fx = b.xaf/b.usd;
+    m.ts = Date.now();
+    (state.cryptos||[]).forEach(cr => { const q=m.prix[cr.symbol]; if (q && q.usd) cr.prixActuel = q.usd; });
+    const t = cryptoTotaux(); m.hist = m.hist || []; const day = todayISO(); const pt = {d:day, val:Math.round(t.valeur), inv:Math.round(t.investi)};
+    if (m.hist.length && m.hist[m.hist.length-1].d===day) m.hist[m.hist.length-1]=pt; else m.hist.push(pt);
+    if (m.hist.length>400) m.hist = m.hist.slice(-400);
+    save('cryptos'); save('cryptoMarche');
+    if (manual) showToast('✅ Cours mis à jour');
+    if (document.getElementById('page-tresorerie')?.classList.contains('active')) renderTresorerie();
+    if (document.getElementById('page-dashboard')?.classList.contains('active')) setTimeout(renderCharts, 50);
+  } catch(e) { if (manual) showToast('⚠️ Cours indisponibles (réseau)'); console.warn('coingecko', e); }
+  finally { _cgBusy = false; }
+}
+setTimeout(()=>majCoursCrypto(false), 4000);
+setInterval(()=>{ if (document.visibilityState==='visible') majCoursCrypto(false); }, 300000);
+window.addEventListener('online', ()=>majCoursCrypto(false));
+
+function cryptoAlertes() {
+  const out = []; const m = _cm(); const px = m.prix || {};
+  const held = [...new Set((state.cryptos||[]).filter(c=>c.statut!=='vendu').map(c=>c.symbol))];
+  held.forEach(sym => { const q=px[sym]; if (q && Math.abs(q.chg)>=5) out.push({type:q.chg<0?'danger':'warning', msg:`₿ ${sym} ${q.chg>=0?'+':''}${q.chg.toFixed(1)}% en 24 h`}); });
+  const t = cryptoTotaux();
+  if (t.investi>0 && t.pct<=-15) out.push({type:'danger', msg:`₿ Portefeuille crypto en perte de ${Math.abs(t.pct).toFixed(1)}% (${fmtCrypto(t.pnl)})`});
+  if (t.investi>0 && t.pct>=25) out.push({type:'warning', msg:`₿ Portefeuille crypto +${t.pct.toFixed(1)}% : pensez à sécuriser une partie des gains`});
+  return out;
+}
+function updateCryptoKpi() {
+  const el = document.getElementById('tresor-crypto-pnl'); if (!el) return;
+  const t = cryptoTotaux();
+  if (!(state.cryptos||[]).length) { el.textContent='0 XAF'; el.style.color=''; return; }
+  el.textContent = (t.pnl>=0?'+':'−') + fmtCrypto(Math.abs(t.pnl)) + ' (' + t.pct.toFixed(1) + '%)';
+  el.style.color = t.pnl>=0 ? 'var(--accent)' : 'var(--red)';
+}
+function _histPeriode(p) { const h2=_cm().hist||[]; return p==='tout' ? h2 : h2.filter(x=>inPer(x.d,p,0)); }
+function renderCryptoAnalyse() {
+  const m=_cm(), p=perGet('crypto','mois'), t=cryptoTotaux(), hist=_histPeriode(p), c=getChartColors();
+  const start = hist.length ? hist[0] : null;
+  const al = cryptoAlertes();
+  const heure = m.ts ? new Date(m.ts).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : 'jamais';
+  analyseBox('tresor-analyse',{title:'📊 Portefeuille crypto en FCFA', key:'crypto', fn:'renderTresorerie', p, tout:true,
+    tiles:[tileHTML('Valeur actuelle',fmtCrypto(t.valeur),t.valeur,start?start.val:undefined,true), tileHTML('Investi',fmtCrypto(t.investi),t.investi,undefined,null), tileHTML('Gain / perte',(t.pnl>=0?'+':'−')+fmtCrypto(Math.abs(t.pnl)),t.pnl,undefined,true), tileHTML('Rendement',t.pct.toFixed(1)+' %',t.pct,undefined,true), tileHTML('Taux USD→FCFA',Math.round(fxUSDXAF())+(m.fx?'':' (estimé)'),fxUSDXAF(),undefined,null)],
+    alert: al.length ? `<div style="background:rgba(192,57,43,.12);border:1px solid var(--red);border-radius:8px;padding:8px 12px;font-size:.78rem;color:var(--red);font-weight:700;margin-bottom:10px">${al.map(a=>a.msg).join('<br>')}</div>` : '',
+    note:`Cours du marché (CoinGecko) mis à jour : <strong>${heure}</strong> · <a href="#" onclick="majCoursCrypto(true);return false" style="color:var(--accent);font-weight:700">🔄 Actualiser</a> · Prix d'achat saisis en USD, convertis en FCFA au cours du jour.${hist.length<2?'<br><em>La courbe se construit au fil des jours (un point par jour d\'ouverture de l\'appli).</em>':''}`,
+    canvas:hist.length>=2?'crypto-an':'', h:190});
+  if (hist.length>=2) mkChart('crypto-an',{type:'line',data:{labels:hist.map(x=>isoToFR(x.d).slice(0,5)),datasets:[{label:'Valeur (XAF)',data:hist.map(x=>x.val),borderColor:'#F7931A',backgroundColor:'#F7931A33',fill:true,tension:.3,pointRadius:2},{label:'Investi (XAF)',data:hist.map(x=>x.inv),borderColor:'#6B6860',borderDash:[5,4],pointRadius:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:c.text}}},scales:chScales(c,{y:{ticks:{color:c.text},grid:{color:c.grid}}})}});
+}
+function renderDashCrypto(c) {
+  const emp=document.getElementById('dash-crypto-empty'), cv=document.getElementById('chart-crypto-perf'), rs=document.getElementById('dash-crypto-resume');
+  const has=(state.cryptos||[]).length>0; const hist=(_cm().hist||[]).slice(-90);
+  if (emp) emp.style.display = has ? 'none' : 'block';
+  if (cv) cv.style.display = (has&&hist.length>=2) ? 'block' : 'none';
+  if (!has) { if(rs) rs.textContent=''; destroyChart('crypto-perf'); return; }
+  const t=cryptoTotaux(), al=cryptoAlertes();
+  if (rs) rs.innerHTML = `Valeur <strong>${fmtCrypto(t.valeur)}</strong> · ${t.pnl>=0?'+':'−'}${fmtCrypto(Math.abs(t.pnl))} (${t.pct.toFixed(1)}%)${al.length?`<br><span style="color:var(--red);font-weight:700">${al.map(a=>a.msg).join(' · ')}</span>`:''}${hist.length<2?'<br><em style="color:var(--text3)">La courbe apparaît après 2 jours de suivi.</em>':''}`;
+  if (hist.length>=2) mkChart('crypto-perf',{type:'line',data:{labels:hist.map(x=>isoToFR(x.d).slice(0,5)),datasets:[{label:'Valeur (XAF)',data:hist.map(x=>x.val),borderColor:'#F7931A',backgroundColor:'#F7931A33',fill:true,tension:.3,pointRadius:1},{label:'Investi (XAF)',data:hist.map(x=>x.inv),borderColor:'#6B6860',borderDash:[5,4],pointRadius:0}]},options:{responsive:true,plugins:{legend:{labels:{color:c.text}}},scales:chScales(c,{y:{ticks:{color:c.text},grid:{color:c.grid}}})}}); else destroyChart('crypto-perf');
+}
+
 function renderCryptoSection() {
   const cryptos = state.cryptos || [];
-  // KPI global P&L
-  const totalInvesti = cryptos.reduce((s, c) => s + (c.qty * c.prixAchat), 0);
-  const totalActuel  = cryptos.reduce((s, c) => s + (c.qty * (c.prixActuel || c.prixAchat)), 0);
-  const pnl = totalActuel - totalInvesti;
-  const pnlEl = document.getElementById('tresor-crypto-pnl');
-  if (pnlEl) {
-    const pnlPct = totalInvesti > 0 ? ((pnl / totalInvesti) * 100).toFixed(1) : '0';
-    pnlEl.textContent = (pnl >= 0 ? '+' : '') + '$' + Math.abs(pnl).toFixed(2) + ' (' + pnlPct + '%)';
-    pnlEl.style.color = pnl >= 0 ? 'var(--accent)' : 'var(--red)';
-  }
+  updateCryptoKpi();
   if (cryptos.length === 0) {
     return '<div style="text-align:center;padding:40px;color:var(--text3)">Aucun actif. Cliquez sur <b>₿ Ajouter crypto</b> pour commencer.</div>';
   }
-  // Grouper par symbol
+  const fx = fxUSDXAF();
   const groups = {};
-  cryptos.forEach(cr => {
-    if (!groups[cr.symbol]) groups[cr.symbol] = [];
-    groups[cr.symbol].push(cr);
-  });
+  cryptos.forEach(cr => { (groups[cr.symbol] = groups[cr.symbol] || []).push(cr); });
   return Object.entries(groups).map(([symbol, items]) => {
     const meta = CRYPTO_META[symbol] || CRYPTO_META.OTHER;
-    const totalQty  = items.reduce((s, x) => s + x.qty, 0);
-    const totalInv  = items.reduce((s, x) => s + (x.qty * x.prixAchat), 0);
-    const totalVal  = items.reduce((s, x) => s + (x.qty * (x.prixActuel || x.prixAchat)), 0);
-    const groupPnl  = totalVal - totalInv;
-    const pnlPct    = totalInv > 0 ? ((groupPnl / totalInv) * 100).toFixed(1) : '0';
+    const totalQty = items.reduce((s, x) => s + x.qty, 0);
+    const totalInv = items.reduce((s, x) => s + x.qty*x.prixAchat*fx, 0);
+    const totalVal = items.reduce((s, x) => s + x.qty*prixUnitXAF(x), 0);
+    const groupPnl = totalVal - totalInv;
+    const pnlPct = totalInv > 0 ? (groupPnl/totalInv*100).toFixed(1) : '0';
+    const q = (_cm().prix||{})[symbol];
+    const chg = q ? `<span style="color:${q.chg>=0?'var(--accent)':'var(--red)'};font-weight:700">24 h : ${q.chg>=0?'+':''}${q.chg.toFixed(1)}%</span> · ` : '';
     return `<div class="card" style="margin-bottom:16px;border-left:3px solid ${meta.color}">
       <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
         <div style="display:flex;align-items:center;gap:10px">
           <div style="width:32px;height:32px;border-radius:50%;background:${meta.color}22;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;color:${meta.color}">${meta.icon}</div>
           <div>
             <div style="font-size:.88rem;font-weight:700;color:var(--text)">${symbol === 'OTHER' ? (items[0].nomCustom || 'Autre') : meta.nom} <span style="font-size:.7rem;color:var(--text3)">${symbol !== 'OTHER' ? symbol : ''}</span></div>
-            <div style="font-size:.68rem;color:var(--text3);font-family:var(--mono)">Qté totale : ${totalQty.toLocaleString('fr')} · Investi : $${totalInv.toFixed(2)}</div>
+            <div style="font-size:.68rem;color:var(--text3);font-family:var(--mono)">${chg}Qté : ${totalQty.toLocaleString('fr')} · Investi : ${fmtCrypto(totalInv)}</div>
           </div>
         </div>
         <div style="text-align:right">
-          <div style="font-family:var(--mono);font-weight:700;font-size:.82rem;color:${groupPnl >= 0 ? 'var(--accent)' : 'var(--red)'}">${groupPnl >= 0 ? '+' : ''}$${groupPnl.toFixed(2)}</div>
-          <div style="font-size:.65rem;color:var(--text3)">${pnlPct}% · Val: $${totalVal.toFixed(2)}</div>
+          <div style="font-family:var(--mono);font-weight:700;font-size:.82rem;color:${groupPnl >= 0 ? 'var(--accent)' : 'var(--red)'}">${groupPnl >= 0 ? '+' : '−'}${fmtCrypto(Math.abs(groupPnl))}</div>
+          <div style="font-size:.65rem;color:var(--text3)">${pnlPct}% · Val : ${fmtCrypto(totalVal)}</div>
         </div>
       </div>
       ${items.map(cr => {
-        const meta2 = CRYPTO_META[cr.symbol] || CRYPTO_META.OTHER;
-        const investi = cr.qty * cr.prixAchat;
-        const valeur  = cr.qty * (cr.prixActuel || cr.prixAchat);
-        const pnl2    = valeur - investi;
-        const pct2    = investi > 0 ? ((pnl2 / investi) * 100).toFixed(1) : '0';
+        const investi = cr.qty*cr.prixAchat*fx;
+        const valeur = cr.qty*prixUnitXAF(cr);
+        const pnl2 = valeur - investi;
+        const pct2 = investi > 0 ? (pnl2/investi*100).toFixed(1) : '0';
         const statutColors = { 'détenu':'badge-green', 'vendu-partiel':'badge-gold', 'vendu':'badge-blue' };
         const statutLabels = { 'détenu':'📦 Détenu', 'vendu-partiel':'📤 Partiel', 'vendu':'✅ Vendu' };
         return `<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--border)">
@@ -27667,12 +28448,11 @@ function renderCryptoSection() {
               <span class="badge ${statutColors[cr.statut] || 'badge-blue'}" style="font-size:.58rem">${statutLabels[cr.statut] || cr.statut}</span>
             </div>
             <div style="font-size:.7rem;color:var(--text3);font-family:var(--mono);margin-top:2px">
-              Achat: $${cr.prixAchat} · ${cr.prixActuel ? 'Actuel: $' + cr.prixActuel + ' · ' : ''}${cr.date}
-              ${cr.note ? ' · ' + cr.note : ''}
+              Achat : ${fmtCrypto(cr.prixAchat*fx)}/u · Actuel : ${fmtCrypto(prixUnitXAF(cr))}/u · ${cr.date}${cr.note ? ' · ' + cr.note : ''}
             </div>
           </div>
           <div style="text-align:right;flex-shrink:0">
-            <div style="font-family:var(--mono);font-weight:700;font-size:.82rem;color:${pnl2 >= 0 ? 'var(--accent)' : 'var(--red)'}">${pnl2 >= 0 ? '+' : ''}$${pnl2.toFixed(2)}</div>
+            <div style="font-family:var(--mono);font-weight:700;font-size:.82rem;color:${pnl2 >= 0 ? 'var(--accent)' : 'var(--red)'}">${pnl2 >= 0 ? '+' : '−'}${fmtCrypto(Math.abs(pnl2))}</div>
             <div style="font-size:.65rem;color:var(--text3)">${pct2}%</div>
           </div>
           <div style="display:flex;gap:4px;flex-shrink:0">
@@ -28634,7 +29414,7 @@ function renderHygiene() {
             <div style="width:10px;height:10px;border-radius:50%;background:${alerteCol};flex-shrink:0" title="${ALERTE_LBL[prod.alerte]}"></div>
             <!-- Nom + note -->
             <div style="flex:1;min-width:0">
-              <div style="font-size:.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${prod.nom}${(prod.alerte==='faible'||prod.alerte==='critique')?` <span class="badge badge-red" style="cursor:pointer;font-size:.62rem" onclick="showPage('urgences')" title="Voir dans les achats urgents">⚡ Achat urgent</span>`:''}</div>
+              <div style="font-size:.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${prod.nom}${(prod.alerte==='faible'||prod.alerte==='critique')?` <span class="badge badge-red" style="cursor:pointer;font-size:.62rem" onclick="event.stopPropagation();showPage2('urgences')" title="Voir dans les achats urgents">⚡ Achat urgent</span>`:''}</div>
               ${prod.note?`<div style="font-size:.68rem;color:var(--text3);font-style:italic;margin-top:1px">${prod.note}</div>`:''}
             </div>
             <!-- Qty + unite -->
