@@ -8,7 +8,7 @@
 
 // ⚠️ Change ce numéro à chaque fois que tu republies index.html
 // pour forcer les appareils à récupérer la nouvelle version.
-const CACHE_NAME = 'homebase-abiome-v3';
+const CACHE_NAME = 'homebase-abiome-v4';
 const APP_SHELL = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {
@@ -36,18 +36,22 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Réseau d'abord (version toujours à jour quand on est en ligne),
+  // puis cache si pas de réseau ou réseau trop lent (mode hors ligne).
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
-      const cached = await cache.match(req);
-      const network = fetch(req)
-        .then((res) => {
-          if (res && res.ok) cache.put(req, res.clone());
-          return res;
-        })
-        .catch(() => cached); // pas de réseau → on retombe sur le cache
-
-      // Sert le cache immédiatement s'il existe, sinon attend le réseau
-      return cached || network;
+      try {
+        const ctl = new AbortController();
+        const to = setTimeout(() => ctl.abort(), 5000);
+        const res = await fetch(req, { cache: 'no-cache', signal: ctl.signal });
+        clearTimeout(to);
+        if (res && res.ok) cache.put(req, res.clone());
+        return res;
+      } catch (e) {
+        const cached = await cache.match(req);
+        if (cached) return cached;
+        throw e;
+      }
     })
   );
 });
